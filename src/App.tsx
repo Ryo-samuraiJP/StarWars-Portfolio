@@ -12,8 +12,11 @@ import ContactSection from "./sections/Contact/ContactSection";
 import Footer from "./layouts/Footer";
 import { useEffect, useState } from "react";
 import LoadingScreen from "./loadingScreen";
+import { useTranslation } from "react-i18next";
+import ThemeNotification from "./components/ThemeNotification";
 
 function App() {
+  const { t, i18n } = useTranslation();
   // Set that the loading screen is initially visible
   const [isLoading, setIsLoading] = useState(true);
 
@@ -23,13 +26,29 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    document.title = t("meta.title");
+    document.documentElement.lang = i18n.resolvedLanguage ?? "en";
+
+    let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (!description) {
+      description = document.createElement("meta");
+      description.name = "description";
+      document.head.appendChild(description);
+    }
+    description.content = t("meta.description");
+  }, [i18n.resolvedLanguage, t]);
+
   return (
     <>
       <ShootingStarsBackground />
+      <ThemeNotification />
       {isLoading ? (
-        <LoadingScreen />
+        <div className="relative z-10">
+          <LoadingScreen />
+        </div>
       ) : (
-        <div className="overflow-x-hidden">
+        <div className="relative z-10 overflow-x-hidden">
           <BrowserRouter>
             <NavBar />
             <section id="home">

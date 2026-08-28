@@ -2,8 +2,10 @@ import { useMediaQuery } from "react-responsive";
 import ReactHookForm from "./components/ReactHookForm";
 import { motion } from "framer-motion";
 import ContactWithGlobe from "./components/ContactWithGlobe";
+import { useTranslation } from "react-i18next";
 
 const ContactSection = () => {
+  const { t } = useTranslation();
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
@@ -28,13 +30,13 @@ const ContactSection = () => {
         viewport={{ once: true }}
       >
         <p className="sm:text-xl my-2 font-bold font-serif text-yellow-500">
-          Episode VI
+          {t("section.contact.episode")}
         </p>
         <p className="text-yellow-500 star-wars-font text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-          contact
+          {t("section.contact.title")}
         </p>
         <p className="mt-4 mb-6 md:mb-10 text-yellow-500 text-sm sm:text-base">
-          Feel free to get in touch for any inquiries
+          {t("section.contact.subtitle")}
         </p>
       </motion.div>
       <div className="grid grid-rows sm:grid-cols-2 lg:space-x-10 sm:w-[97%] md:w-[95%] lg:w-[90%]">

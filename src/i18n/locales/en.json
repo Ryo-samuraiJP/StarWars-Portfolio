@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "title": "Ryoichi (Rio) Homma - Portfolio",
+    "description": "Portfolio of software engineer Ryoichi (Rio) Homma"
+  },
+  "controls": {
+    "language": "Language",
+    "theme": "Theme",
+    "switchToEnglish": "Switch to English",
+    "switchToCzech": "Switch to Czech",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "lightThemeMessage": "May the Force be with you",
+    "darkThemeMessage": "The power of the dark side"
+  },
+  "loading": {
+    "lineOne": "A long time ago in a galaxy far,",
+    "lineTwo": "far away...."
+  },
+  "person": {
+    "firstName": "ryoichi",
+    "lastName": "homma",
+    "displayName": "Rio",
+    "fullName": "Ryoichi (Rio) Homma"
+  },
+  "navigation": {
+    "home": "Home",
+    "projects": "Project",
+    "skills": "Tech Skill",
+    "services": "Service",
+    "credentials": "Credential",
+    "blog": "Tech Blog",
+    "contact": "Contact"
+  },
+  "home": {
+    "greeting": "Hi, I'm",
+    "locationPrefix": "based in Canada",
+    "roles": ["web developer", "software engineer", "AI trainer"],
+    "summary": "Software Engineer, specializing in frontend web development using React, TypeScript, Tailwind CSS, and Framer Motion, with 1 year of experience in AI Trainer where I gained hands-on skills in prompt engineering, analytical researching, fact-checking/verification, LLM evaluation, and Japanese localization. Currently exploring the MERN stack, Terraform, and AWS. I seek opportunities to work with talented teams in building secure and efficient software solutions. I am passionate about learning new technologies and contributing to innovative projects by leveraging my extensive expertise in web development and effective AI prompting. Additionally, I am a huge MLB fan interested in sports science and baseball data analytics!",
+    "downloadResume": "Download Resume",
+    "profileImageAlt": "Portrait of Rio Homma",
+    "saturnImageAlt": "Saturn",
+    "scrollDown": "Scroll to the next section",
+    "stats": {
+      "softwareYears": "YEARS OF BUILDING SOFTWARE",
+      "certifications": "CERTIFICATIONS",
+      "blogPosts": "TECH BLOG POSTS ON DEV",
+      "postViews": "TOTAL POST VIEWS ON DEV"
+    }
+  },
+  "section": {
+    "projects": {"episode": "Episode I", "title": "project", "subtitle": "Featured projects categorized by genre"},
+    "skills": {"episode": "Episode II", "title": "technical skill", "subtitle": "Skills cloud and primary technologies"},
+    "services": {"episode": "Episode III", "title": "service", "subtitle": "What I offer and how I contribute to your projects"},
+    "credentials": {"episode": "Episode IV", "title": "credential", "subtitle": "Professional & educational backgrounds and certifications"},
+    "blog": {"episode": "Episode V", "title": "tech blog", "subtitle": "Latest posts on the DEV Community"},
+    "contact": {"episode": "Episode VI", "title": "contact", "subtitle": "Feel free to get in touch for any inquiries"}
+  },
+  "projects": {
+    "categories": {"all": "All", "ai-ml": "AI / ML", "web": "Web", "mobile": "Mobile", "other": "Others"},
+    "techUsed": "Tech Used:",
+    "imageAlt": "Preview of {{project}}",
+    "items": {
+      "rag-chatbot": {"title": "RAG Chatbot in Amazon Bedrock", "description": "RAG chatbot for several use cases solving real problems"},
+      "star-wars-portfolio": {"title": "StarWars Portfolio", "description": "Modern web portfolio animated by Framer Motion"},
+      "itone": {"title": "iTone", "description": "Music streaming web application inspired by Spotify"},
+      "ai-visual-doppelganger": {"title": "AI Visual Doppelganger", "description": "AI-powered image replication web tool"},
+      "platemate": {"title": "PlateMate", "description": "Food delivery mobile application for Android OS"},
+      "platemate-architecture": {"title": "PlateMate Architectural Model", "description": "Food delivery system architectural design"},
+      "campus-network-simulator": {"title": "Campus Network Simulator", "description": "Network infrastructure design for campus"}
+    },
+    "actions": {"github": "GitHub", "docs": "Docs", "live": "Live", "demo": "Demo", "download": "Download"}
+  },
+  "skills": {
+    "categories": {"frontend": "Frontend Development", "backend": "Backend Development", "cloud-devops": "Cloud and DevOps"},
+    "progressLabel": "{{skill}} proficiency: {{progress}} percent"
+  },
+  "technologies": {
+    "react": "React", "typescript": "TypeScript", "javascript": "JavaScript", "tailwindCss": "Tailwind CSS", "css": "CSS", "css3": "CSS3", "html": "HTML", "html5": "HTML5", "nodejs": "Node.js", "expressjs": "Express.js", "mongodb": "MongoDB", "oracleDb": "OracleDB", "python": "Python", "aws": "AWS", "git": "Git", "github": "GitHub", "githubActions": "GitHub Actions", "terraform": "Terraform", "amazonBedrock": "Amazon Bedrock", "amazonS3": "Amazon S3", "openSearchServerless": "OpenSearch Serverless", "vite": "Vite", "framerMotion": "Framer Motion", "apis": "APIs", "dotenv": "Dotenv", "reactHookForm": "React Hook Form", "zod": "Zod", "vercel": "Vercel", "flask": "Flask", "numpy": "NumPy", "render": "Render", "java": "Java", "xml": "XML", "androidStudio": "Android Studio", "uml": "UML", "diagramsNet": "diagrams.net", "ciscoPacketTracer": "Cisco Packet Tracer"
+  },
+  "services": {
+    "items": {
+      "frontend": {"title": "Fronend Development", "description": "I build animated, responsive, and user-friendly interfaces using React, TypeScript, JavaScript, Tailwind CSS, and Framer Motion. I focus on creating visually appealing and efficient designs to enhance user experiences."},
+      "backend": {"title": "Backend Development", "description": "I develop robust server-side applications with Node.js, Express.js, and Python. I focus on ensuring seamless integration with the front end, optimized performance, and reliable API functionality."},
+      "database": {"title": "Database Management", "description": "I design and manage databases using SQL and NoSQL technologies like Oracle, MySQL, and MongoDB. I focus on ensuring data integrity, high performance, and efficient data handling."},
+      "architecture": {"title": "Agile Architecture Design", "description": "I design software architectural models using UML and diagramming tools to support efficient development. By following Agile methodologies, I ensure streamlined processes and effective collaboration."}
+    }
+  },
+  "credentials": {
+    "skills": "Skills:",
+    "seeCertification": "See Certification",
+    "close": "Close",
+    "loadMore": "Load more",
+    "iconAlt": "Logo for {{organization}}",
+    "items": {
+      "1": {"title": "Computer Science Diploma", "date": "Apr 2024", "organization": "Thompson Rivers University", "location": "Kamloops, BC, Canada", "description": "Built a strong foundation of computer science concepts (software engineering, DSA, networking, computer systems, etc.) Developed proficiency in programming languages (HTML, CSS, JavaScript, Python, C, C#, Java, and SQL) throughout building projects (food delivery mobile app in Java, AI-powered web app in Python, etc.)"},
+      "2": {"title": "Git Essential Training", "date": "Aug 2024", "organization": "LinkedIn"},
+      "3": {"title": "Tailwind CSS 3 Essential Training", "date": "Aug 2024", "organization": "LinkedIn"},
+      "4": {"title": "JavaScript Foundations Professional Certificate", "date": "Aug 2024", "organization": "Mozilla"},
+      "5": {"title": "React.js Essential Training", "date": "Aug 2024", "organization": "LinkedIn"},
+      "6": {"title": "React.js: Building an Interface", "date": "Aug 2024", "organization": "LinkedIn"},
+      "7": {"title": "React Hooks", "date": "Aug 2024", "organization": "LinkedIn"},
+      "8": {"title": "Node.js Essential Training", "date": "Sep 2024", "organization": "LinkedIn"},
+      "9": {"title": "Learning npm: A Package Manager", "date": "Sep 2024", "organization": "LinkedIn"},
+      "10": {"title": "Express Essentials: Build Powerful Web Apps wtih Node.js", "date": "Sep 2024", "organization": "LinkedIn"},
+      "11": {"title": "Introduction to MongoDB", "date": "Sep 2024", "organization": "LinkedIn"},
+      "12": {"title": "Building Modern Projects with React", "date": "Sep 2024", "organization": "LinkedIn"},
+      "13": {"title": "React: Creating and Hosting a Full-Stack Site", "date": "Oct 2024", "organization": "LinkedIn"},
+      "14": {"title": "Building a Website with Node.js and Express.js", "date": "Oct 2024", "organization": "LinkedIn"},
+      "15": {"title": "Building RESTful APIs with Node.js and Express", "date": "Oct 2024", "organization": "LinkedIn"},
+      "16": {"title": "TypeScript Essential Training", "date": "Nov 2024", "organization": "LinkedIn"},
+      "17": {"title": "AI Trainer (LLM Evaluator)", "date": "Jun 2024 - Present", "organization": "Outlier", "location": "San Francisco, CA (Remote)", "description": "Worked on prompt engineering, analytical researching, fact-checking/verification, LLM evaluation, and Japanese localization to ensure the quality of large language models (LLMs) prior to customer release.\n・Designed and refined about 450 prompts in English and Japanese across diverse categories and constraints, deepening understanding of LLM behavior and mastering prompt engineering techniques using Markdown to optimize AI model performance and user intent alignment.\n・Researched and analyzed the factual accuracy of roughly 900 AI-generated texts without relying on AI tools, applying expertise in mathematics and programming (HTML, CSS, JavaScript, Python) while also developing strong cross-domain research and source reliability assessment skills.\n・Evaluated approximately 900 AI-generated responses against predefined constraints and hierarchical quality dimensions, selecting the most appropriate output, correcting grammatical/typographical errors, and enhancing localization for improved clarity and cultural alignment.\n・Conducted final reviews of more than 60 tasks completed by team members, providing corrections and feedback that contributed to high customer satisfaction, while strengthening skills in critical thinking, quality assurance, and quality auditing."},
+      "18": {"title": "Software Engineer Intern", "date": "Jun 2025 - Jul 2025", "organization": "Cajon, Inc.", "location": "Tokyo, Japan (Remote)", "description": "Worked on data analysis for a SaaS-based recruitment platform, ”Salon Jobs”, for hairstylists operated by a beauty industry marketing company.\n・Collaborated in a 3-person team to analyze user behavior on the ”Salon Jobs” platform, focusing on conversion rates (CVR) from site visits to job applications.\n・Queried user data using SQL via Blazer to calculate application rates, conversions (CV), and CVR, identifying drop-off points in the user journey, and extracted insights on factors affecting user engagement.\n・Proposed data-driven strategies to improve CV and CVR, including UI/UX enhancements and feature improvements."},
+      "19": {"title": "Software Engineer Intern", "date": "Jun 2025 - Present", "organization": "COMSQUARE Co., Ltd.", "location": "Tokyo, Japan (Remote)", "description": "Worked on AI feasibility validation, quality assurance, and UI/UX improvements for telephony SaaS products such as CallTracker and VoiceX.\n・Advised on the feasibility of integrating an AI module into VoiceX to detect customer harassment, leveraging prior experience as an AI Trainer and in building the RAG chatbot using AWS, which enabled rapid prototyping and secured executive approval for implementation.\n・Tested CallTracker more than 50 times to ensure proper functionality and UI accuracy by entering predefined inputs into user fields, verifying expected outcomes, and confirming data reflection in browser storage using Developer Tools.\n・Expected to start enhancing UI/UX for SaaS products using Next.js, TypeScript, and CSS, focusing on improving usability and user engagement."},
+      "20": {"title": "Frontend Engineer GIP Intern", "date": "Nov 2025 - Dec 2025", "organization": "HENNGE K.K.", "location": "Tokyo, Japan", "description": "Participated as a Frontend Engineer in a Global Internship Program (GIP) at a Japanese startup company operating HENNGE ONE, a SaaS product with the No.1 domestic market share in cloud security.\n・Collaborated in English with a globally diverse environment, working closely with 10 mentors and 2 fellow international interns to gain hands-on experience in a multinational setting.\n・Built a frontend application using TypeScript and React, as well as DevOps tasks utilizing Terraform, GitHub Actions, and AWS to deploy the application to the cloud.\n・Communicated with employees from other divisions throughout outside activities (bukatsu), gaining a deep understanding of organizational culture, history, vision, products, and people with diverse backgrounds."}
+    }
+  },
+  "blog": {
+    "minutesToRead": "{{count}} min read",
+    "readMore": "Read more on DEV",
+    "previous": "Previous article",
+    "next": "Next article"
+  },
+  "contact": {
+    "getInTouch": "GET IN TOUCH",
+    "connect": "Connect with me",
+    "linkedinHandle": "@in/ryoichihomma",
+    "email": "Email me",
+    "emailAddress": "r.homma.inbox@gmail.com",
+    "location": "Based in BC, Canada",
+    "form": {
+      "title": "SUBMIT CONTACT FORM",
+      "name": "Name*",
+      "email": "Email Address*",
+      "subject": "Subject*",
+      "message": "Message*",
+      "submit": "Send Message",
+      "submitting": "Sending...",
+      "validation": {"name": "Name is required", "email": "Email is required", "emailInvalid": "Email address is invalid", "subject": "Subject is required", "message": "Message is required"},
+      "status": {"emailValid": "Email address is valid", "success": "Submitted the form successfully!", "failure": "Failed to submit the form. Please try again"}
+    }
+  },
+  "social": {"linkedin": "LinkedIn", "github": "GitHub", "dev": "DEV", "youtube": "YouTube", "email": "Email"},
+  "footer": {
+    "episode": "Episode VII",
+    "title": "the code awakens",
+    "invitation": "Reach out to me today and let's discuss how I can help you achieve your goals. Let's build something that solves real problems together!",
+    "copyright": "© {{year}} {{name}}.",
+    "farewellPrefix": "May the",
+    "farewellHighlight": "Code",
+    "farewellSuffix": "be with you."
+  }
+}

@@ -1,8 +1,10 @@
 import { useMediaQuery } from "react-responsive";
 import ServiceCards from "./components/ServiceCards";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const ServiceSection = () => {
+  const { t } = useTranslation();
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
@@ -27,13 +29,13 @@ const ServiceSection = () => {
         viewport={{ once: true }}
       >
         <p className="sm:text-xl my-2 font-bold font-serif text-yellow-500">
-          Episode III
+          {t("section.services.episode")}
         </p>
         <p className="text-yellow-500 star-wars-font text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-          service
+          {t("section.services.title")}
         </p>
         <p className="mt-4 mb-6 sm:mb-10 text-yellow-500 text-sm sm:text-base">
-          What I offer and how I contribute to your projects
+          {t("section.services.subtitle")}
         </p>
       </motion.div>
       <ServiceCards />

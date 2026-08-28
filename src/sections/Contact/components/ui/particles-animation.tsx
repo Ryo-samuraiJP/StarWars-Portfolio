@@ -1,5 +1,6 @@
 import { useRef, useEffect } from "react";
 import useMousePosition from "../../../../lib/mouse-position";
+import { getCssColor } from "../../../../theme/colors";
 
 interface ParticlesProps {
   quantity?: number; // Number of particles
@@ -125,7 +126,7 @@ export default function ParticlesAnimation({
       context.current.translate(translateX, translateY);
       context.current.beginPath();
       context.current.arc(x, y, size, 0, 2 * Math.PI);
-      context.current.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+      context.current.fillStyle = `rgba(${getCssColor("--color-star-primary")}, ${alpha})`;
       context.current.fill(); // Fill the circle with white color
       context.current.setTransform(dpr, 0, 0, dpr, 0, 0); // Reset the transform to avoid accumulation
 

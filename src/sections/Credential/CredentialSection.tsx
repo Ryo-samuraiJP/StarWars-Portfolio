@@ -1,8 +1,10 @@
 import { useMediaQuery } from "react-responsive";
 import CredentialTimeline from "./components/CredentialTimeline";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const CredentialSection = () => {
+  const { t } = useTranslation();
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
   const isLaptop = useMediaQuery({ query: "(min-width: 1024px)" });
 
@@ -28,13 +30,13 @@ const CredentialSection = () => {
         viewport={{ once: true }}
       >
         <p className="sm:text-lg my-2 font-bold font-serif text-yellow-500">
-          Episode IV
+          {t("section.credentials.episode")}
         </p>
         <p className="text-yellow-500 star-wars-font text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-          credential
+          {t("section.credentials.title")}
         </p>
         <p className="mt-4 mb-6 md:mb-10 text-yellow-500 text-sm sm:text-base">
-          Professional & educational backgrounds and certifications
+          {t("section.credentials.subtitle")}
         </p>
       </motion.div>
       <motion.div

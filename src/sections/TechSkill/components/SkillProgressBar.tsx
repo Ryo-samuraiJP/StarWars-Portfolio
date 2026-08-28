@@ -5,8 +5,10 @@ import Spotlight, {
 } from "../../../components/ui/spotlight-card";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
+import { useTranslation } from "react-i18next";
 
 const SkillProgressBar = () => {
+  const { t } = useTranslation();
   const isLaptop = useMediaQuery({ query: "(min-width: 1024px)" });
 
   return (
@@ -28,8 +30,8 @@ const SkillProgressBar = () => {
           >
             <SpotlightCard key={category.id} className="w-full lg:w-[170%]">
               <div
-                className="relative h-full border-2 border-[rgba(75,30,133,0.5)] rounded-[inherit] 
-              bg-gradient-to-br from-[rgba(75,30,133,0.8)] to-[rgb(0,0,0)] p-2 z-20"
+                className="relative h-full border-2 border-[var(--color-card-accent-50)] rounded-[inherit] 
+              bg-gradient-to-br from-[var(--color-card-accent-80)] to-[var(--color-page-background)] p-2 z-20"
               >
                 {/* white blur */}
                 {/* <div
@@ -42,12 +44,12 @@ const SkillProgressBar = () => {
                   <div className="relative inline-flex p-4">
                     {/* blue blur */}
                     <div
-                      className="w-[40%] h-[40%] border absolute inset-0 m-auto blur-3xl -z-10 rounded-full bg-purple-800"
+                      className="w-[40%] h-[40%] border absolute inset-0 m-auto blur-3xl -z-10 rounded-full bg-[var(--color-card-accent)]"
                       aria-hidden="true"
                     ></div>
                     <div className="grow">
                       <div className="text-[1.125rem] font-semibold text-gray-200 mb-4">
-                        <p>{category.category}</p>
+                        <p>{t(`skills.categories.${category.category}`)}</p>
                       </div>
                       {/* skill icon grid */}
                       <div className="grid grid-cols-3 gap-x-4 xl:gap-x-6 sm:grid-cols-6 justify-center">
@@ -56,7 +58,10 @@ const SkillProgressBar = () => {
                             key={index}
                             className="flex flex-col items-center m-2 lg:m-0"
                           >
-                            <div className="relative flex items-center justify-center">
+                            <div
+                              className="relative flex items-center justify-center"
+                              aria-label={t("skills.progressLabel", { skill: t(`technologies.${skill.labelKey}`), progress: skill.progress })}
+                            >
                               <div className="relative flex items-center justify-center w-16 h-16">
                                 {/* progress bar */}
                                 <svg
@@ -103,7 +108,7 @@ const SkillProgressBar = () => {
                               </div>
                             </div>
                             <p className="text-sm mt-1 text-gray-200">
-                              {skill.name}
+                              {t(`technologies.${skill.labelKey}`)}
                             </p>
                             <p className="text-sm font-light text-gray-400">
                               {skill.progress}%

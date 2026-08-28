@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "../../../lib/utils";
+import { useTranslation } from "react-i18next";
 
 interface TabProps {
   text: string;
@@ -15,23 +16,23 @@ interface ProjectTabsProps {
 
 // Tab component to render each tab
 const Tab = ({ text, selected, setSelected }: TabProps) => {
+  const { t } = useTranslation();
   return (
     <button
       onClick={() => setSelected(text)}
       className={cn(
-        "relative p-[0.65rem] transition-all duration-300 ease-in-out",
+        "relative rounded-xl px-4 py-2 transition-colors duration-200 ease-out",
         selected
-          ? "text-white"
-          : "text-slate-400 hover:text-white hover:font-medium duration-0"
+          ? "text-slate-100"
+          : "text-slate-400 hover:text-slate-100"
       )}
     >
-      <p className="relative z-10 min-w-20">{text}</p>
+      <p className="relative z-10 min-w-20">{t(`projects.categories.${text}`)}</p>
       {selected && (
         <motion.span
           layoutId="tabs"
           transition={{ type: "spring", duration: 0.5 }}
-          className="absolute inset-0 border-2 border-gray-600 rounded-full
-          bg-gradient-to-br from-[rgb(75,30,133)] to-[rgba(75,30,133,0.01)]"
+          className="absolute inset-0 rounded-xl border border-[var(--color-project-tab-border)] bg-[var(--color-project-tab-active)]"
         />
       )}
     </button>
@@ -44,7 +45,7 @@ const ProjectTabs = ({ tabs, renderContent }: ProjectTabsProps) => {
 
   return (
     <>
-      <div className="md:flex md:flex-wrap justify-center lg:gap-4 text-xs sm:text-sm">
+      <div className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-2xl border border-[var(--color-project-border)] bg-[var(--color-project-tabs-surface)] p-1 text-xs shadow-[0_10px_32px_var(--color-project-shadow)] backdrop-blur-md sm:text-sm">
         {/* Map through the tabs and render each tab component with the props */}
         {tabs.map((tab) => (
           <Tab

@@ -57,19 +57,19 @@ function IconContainer({
     return val - bounds.x - bounds.width / 2;
   });
 
-  // Width and height of the icon container will change based on the distance
-  const widthTransform = useTransform(distance, [-150, 0, 150], [40, 70, 40]);
-  const heightTransform = useTransform(distance, [-150, 0, 150], [40, 70, 40]);
+  // Keep the dock response subtle so the row remains visually stable.
+  const widthTransform = useTransform(distance, [-150, 0, 150], [40, 48, 40]);
+  const heightTransform = useTransform(distance, [-150, 0, 150], [40, 48, 40]);
 
   const widthTransformIcon = useTransform(
     distance, // Distance from the center
     [-150, 0, 150], // Min, default, max
-    [20, 40, 20] // Min, default, max
+    [20, 24, 20] // Min, default, max
   );
   const heightTransformIcon = useTransform(
     distance,
     [-150, 0, 150],
-    [20, 40, 20]
+    [20, 24, 20]
   );
 
   const width = useSpring(widthTransform, {
@@ -107,18 +107,18 @@ function IconContainer({
            rounded-full duration-75 ease-in-out
           ${
             hovered
-              ? `border-gray-500 ${hoverColor} bg-sky-50 transition-all duration-300 ease-in-out`
-              : "border-[rgb(190,220,255)] text-[rgb(190,220,255)] shadow-lg shadow-neon"
+              ? `border-[var(--color-social-border-hover)] ${hoverColor} bg-[var(--color-social-hover-background)] transition-colors duration-200 ease-out`
+              : "border-[var(--color-social-icon)] text-[var(--color-social-icon)] shadow-[0_0_6px_var(--color-neon-soft)]"
           }`}
       >
         {/* AnimatePresence is used to animate the name becomes visible when hovered */}
         <AnimatePresence>
           {hovered && (
             <motion.div
+              initial={{ opacity: 0, y: 2, x: "-50%" }}
               animate={{ opacity: 1, y: 0, x: "-50%" }}
               exit={{ opacity: 0, y: 2, x: "-50%" }}
-              className="px-[0.5rem] py-[0.125rem] rounded-md bg-gray-100 font-medium 
-              text-xs text-sky-950 absolute left-1/2 -translate-x-1/2 bottom-[-1.75rem] w-fit"
+              className="absolute bottom-[-1.75rem] left-1/2 w-fit -translate-x-1/2 rounded-md border border-[var(--color-tooltip-border)] bg-[var(--color-tooltip-background)] px-2 py-0.5 text-xs font-medium text-[var(--color-tooltip-text)]"
             >
               {name}
             </motion.div>

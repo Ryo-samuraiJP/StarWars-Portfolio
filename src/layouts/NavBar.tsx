@@ -1,191 +1,245 @@
-import { HashLink } from "react-router-hash-link";
-import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { IoMdCloseCircle, IoMdMenu } from "react-icons/io";
+import { useEffect, useState } from "react";
+import { FiMoon, FiSun } from "react-icons/fi";
+import { IoMdClose, IoMdMenu } from "react-icons/io";
+import { useTranslation } from "react-i18next";
+import { HashLink } from "react-router-hash-link";
+import { SupportedLanguage } from "../i18n";
 import { routesMenu } from "../routes/routesMenu";
+import { useTheme } from "../theme/ThemeProvider";
 
 const NavBar = () => {
-  // Set that active and previous routes are initially "home" as default
+  const { t, i18n } = useTranslation();
+  const { theme, toggleTheme } = useTheme();
   const [activeRoute, setActiveRoute] = useState("home");
-  const [prevActiveRoute, setPrevActiveRoute] = useState("home");
-
-  // Set that the navigation bar is initially visible
-  const [isVisible, setIsVisible] = useState(true);
-
-  // Set that the last scroll Y position is initially 0
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  // Set that the menu is initially closed
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Set large screen to display the menu by default on large screens
-  const [isLargeScreen, setIsLargeScreen] = useState(window.innerWidth >= 1024);
+  const currentLanguage: SupportedLanguage =
+    i18n.resolvedLanguage === "cs" ? "cs" : "en";
+  const nextLanguage: SupportedLanguage = currentLanguage === "en" ? "cs" : "en";
 
-  const handleRouteClick = (routeId: string) => {
-    setPrevActiveRoute(activeRoute);
+  useEffect(() => {
+    const updateNavigationSurface = () => setIsScrolled(window.scrollY > 24);
+
+    updateNavigationSurface();
+    window.addEventListener("scroll", updateNavigationSurface, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateNavigationSurface);
+    };
+  }, []);
+
+  useEffect(() => {
+    const observedSections = routesMenu
+      .map((route) => document.getElementById(route.id))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSection = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+
+        if (visibleSection?.target.id) setActiveRoute(visibleSection.target.id);
+      },
+      { rootMargin: "-28% 0px -58% 0px", threshold: [0.05, 0.2, 0.5] }
+    );
+
+    observedSections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isMenuOpen]);
+
+  const changeLanguage = () => void i18n.changeLanguage(nextLanguage);
+  const closeMenu = (routeId: string) => {
     setActiveRoute(routeId);
     setIsMenuOpen(false);
   };
 
-  // Get the index of the route in the routesMenu array by the route ID
-  const getRouteIndex = (routeId: string) =>
-    routesMenu.findIndex((route) => route.id === routeId);
-
-  // Add an event listener to handle the scroll event and update the visibility of the navigation bar
-  useEffect(() => {
-    const handleScroll = () => {
-      // If the current scroll Y position is less than the last scroll Y position, set the navigation bar visible
-      if (window.scrollY < lastScrollY) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false); // Otherwise, set the navigation bar invisible
-      }
-      setLastScrollY(window.scrollY); // Update the last scroll Y position
-    };
-    window.addEventListener("scroll", handleScroll); // Add an event listener to handle the scroll event
-
-    // Remove the event listener when the component is unmounted
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [lastScrollY]);
-
-  // Add an event listener to handle the resize event and update the visibility of the navigation bar on large screens
-  useEffect(() => {
-    const handleResize = () => {
-      const isLarge = window.innerWidth >= 1024;
-      setIsLargeScreen(isLarge);
-      if (isLarge) {
-        setIsMenuOpen(true);
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    // Cleanup event listener on component unmount
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
-  // Set the menu open by default on large screens
-  useEffect(() => {
-    if (isLargeScreen) {
-      setIsMenuOpen(true);
-    }
-  }, [isLargeScreen]); // Update the menu open state when the large screen state changes
+  const languageLabel = t(
+    nextLanguage === "cs" ? "controls.switchToCzech" : "controls.switchToEnglish"
+  );
+  const themeLabel = t(
+    theme === "dark" ? "controls.switchToLight" : "controls.switchToDark"
+  );
 
   return (
-    <nav
-      className={`fixed top-2 lg:-top-7 left-0 right-0 z-30 flex items-center justify-between px-4 lg:px-80 
-        transition-transform duration-300 ease-in-out
-        ${isVisible ? "translate-y-0" : "-translate-y-[700%]"}`}
-    >
-      {/* Logo as text */}
-      <div
-        className="text-2xl sm:text-3xl text-yellow-500 star-wars-font -space-y-2 lg:mt-9 lg:-mx-72 hover:cursor-pointer"
-        // Scroll to the top of the page when the text logo is clicked
-        onClick={() => {
-          handleRouteClick("home");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }}
+    <>
+      <motion.nav
+        initial={{ opacity: 0, y: -18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className={`fixed inset-x-0 top-0 z-40 hidden border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 lg:block ${
+          isScrolled
+            ? "border-[var(--color-navigation-border)] bg-[var(--color-navigation-background)] shadow-[0_10px_36px_var(--color-navigation-shadow)] backdrop-blur-2xl"
+            : "border-transparent bg-transparent shadow-none backdrop-blur-none"
+        }`}
       >
-        <p>ryoichi</p>
-        <p>homma</p>
-      </div>
-      <div className="relative lg:flex lg:w-full lg:justify-center">
-        {/* Menu/Close icon for small and middle screens */}
-        <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="lg:hidden text-3xl text-yellow-500"
-        >
-          {isMenuOpen ? <IoMdCloseCircle /> : <IoMdMenu />}
-        </button>
-        {/* Toggle nav menu control */}
-        {/* Animate the navigation bar with the AnimatePresence component */}
-        <AnimatePresence>
-          {(isMenuOpen || isLargeScreen) && (
-            // Framer motion animation for the navigation bar
-            <motion.div
-              className={`absolute inset-x-0 flex lg:flex-row ${
-                isMenuOpen || isLargeScreen ? "flex flex-col" : "hidden"
-              } lg:flex items-center border border-gray-600 rounded-xl lg:rounded-full 
-                py-3 lg:py-0 -ml-28 md:-ml-32 lg:-ml-28 lg:-mr-40 xl:-ml-20 xl:-mr-20 2xl:ml-10 2xl:mr-0
-                bg-black bg-opacity-60 backdrop-blur-lg shadow-xl shadow-sky-800 lg:shadow-sky-950`}
-              initial={{
-                opacity: 0,
-                x: 200,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-              }}
-              // Animate the exit transition to fade out and move to the right side
-              exit={{
-                opacity: 0,
-                x: 200,
-              }}
-              transition={{
-                duration: isLargeScreen ? 1.5 : 0.5,
-              }}
+        <div className="mx-auto flex max-w-screen-xl items-center gap-5 px-8 py-3">
+          <HashLink
+            smooth
+            to="/#home"
+            onClick={() => setActiveRoute("home")}
+            className="flex min-w-36 flex-col text-left text-lg leading-[0.8] text-yellow-500 star-wars-font"
+          >
+            <span>{t("person.firstName")}</span>
+            <span>{t("person.lastName")}</span>
+          </HashLink>
+
+          <div className="flex flex-1 items-center justify-center gap-1">
+            {routesMenu.map((route) => (
+              <HashLink
+                key={route.id}
+                smooth
+                to={route.path}
+                onClick={() => setActiveRoute(route.id)}
+                className={`relative px-3 py-2 text-sm transition-colors duration-300 ${
+                  activeRoute === route.id
+                    ? "text-white"
+                    : "text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                {activeRoute === route.id && (
+                  <motion.span
+                    layoutId="desktop-navigation-active"
+                    className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-[var(--color-navigation-accent)] shadow-[0_0_10px_var(--color-navigation-accent)]"
+                    transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                  />
+                )}
+                {t(route.labelKey)}
+              </HashLink>
+            ))}
+          </div>
+
+          <div className="flex min-w-28 items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={changeLanguage}
+              aria-label={languageLabel}
+              title={t("controls.language")}
+              className="flex h-9 min-w-9 items-center justify-center rounded-xl border border-[var(--color-navigation-border)] px-2 text-xs font-semibold text-slate-100 transition-colors hover:bg-[var(--color-neon-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
-              {/* AnimatePresence component to animate the border of the active route */}
-              <AnimatePresence initial={false}>
-                {/* Framer motion animation for the border of the active route */}
+              {currentLanguage.toUpperCase()}
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              title={t("controls.theme")}
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--color-navigation-border)] text-slate-100 transition-colors hover:bg-[var(--color-neon-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            >
+              {theme === "dark" ? <FiSun /> : <FiMoon />}
+            </button>
+          </div>
+        </div>
+      </motion.nav>
+
+      <button
+        type="button"
+        onClick={() => setIsMenuOpen(true)}
+        aria-label={t("controls.openMenu")}
+        aria-expanded={isMenuOpen}
+        className="fixed right-4 top-4 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--color-navigation-border)] bg-[var(--color-navigation-background)] text-2xl text-slate-100 shadow-[0_12px_40px_var(--color-neon-soft)] backdrop-blur-xl transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 lg:hidden"
+      >
+        <IoMdMenu />
+      </button>
+
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[var(--color-navigation-overlay)] px-6 py-5 backdrop-blur-2xl lg:hidden"
+          >
+            <div className="flex items-start justify-between">
+              <HashLink
+                smooth
+                to="/#home"
+                onClick={() => closeMenu("home")}
+                className="flex flex-col text-left text-2xl leading-[0.82] text-yellow-500 star-wars-font"
+              >
+                <span>{t("person.firstName")}</span>
+                <span>{t("person.lastName")}</span>
+              </HashLink>
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen(false)}
+                aria-label={t("controls.closeMenu")}
+                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--color-navigation-border)] text-3xl text-slate-100 transition-transform hover:rotate-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              >
+                <IoMdClose />
+              </button>
+            </div>
+
+            <nav className="my-auto flex flex-col py-10">
+              {routesMenu.map((route, index) => (
                 <motion.div
-                  key={activeRoute}
-                  className={`absolute inset-y-0 lg:border-2 border-blue-400 rounded-full bg-transparent shadow-md shadow-sky-500 ${
-                    isMenuOpen
-                      ? "shadow-none"
-                      : "shadow-transparent lg:shadow-sky-500"
-                  }`}
-                  initial={{ x: `${getRouteIndex(prevActiveRoute) * 100}%` }}
-                  animate={{ x: `${getRouteIndex(activeRoute) * 100}%` }}
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  style={{
-                    width: `${100 / routesMenu.length}%`,
-                    height: isMenuOpen ? "100%" : "auto",
-                  }}
-                />
-              </AnimatePresence>
-              {/* Add the routesMenu to the navigation bar as links */}
-              {routesMenu.map((route) => (
-                <HashLink
                   key={route.id}
-                  to={route.path}
-                  smooth={true}
-                  className={`relative z-10 flex items-center py-[0.625rem] md:py-2 lg:w-full
-                    hover:text-sky-300 transition-all duration-300 
-                    ${
-                      activeRoute === route.id
-                        ? "font-bold lg:font-normal text-sky-300"
-                        : "text-gray-500"
-                    }`}
+                  initial={{ opacity: 0, x: 36 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.05 + index * 0.055, duration: 0.35 }}
                 >
-                  {/* Add a motion button to animate the route click */}
-                  <motion.button
-                    onClick={() => handleRouteClick(route.id)}
-                    className={`flex items-center w-full lg:justify-center ${
-                      isMenuOpen ? "hover:visible" : ""
+                  <HashLink
+                    smooth
+                    to={route.path}
+                    onClick={() => closeMenu(route.id)}
+                    className={`group flex items-center gap-5 border-b border-[var(--color-navigation-border)] px-2 py-4 text-left text-2xl transition-colors sm:text-3xl ${
+                      activeRoute === route.id
+                        ? "text-white"
+                        : "text-slate-400 hover:text-slate-100"
                     }`}
                   >
-                    <div className="mr-16 md:mr-20 lg:hidden text-xl">
+                    <span className="text-xl text-[var(--color-navigation-accent)] transition-transform group-hover:scale-110">
                       {route.icon}
-                    </div>
-                    <span
-                      className="absolute lg:relative ml-7 md:ml-8 lg:ml-0 -mx-5 md:-mx-14 lg:mx-0
-                        text-sm md:text-base text-white hover:underline transition-all duration-300"
-                    >
-                      {route.label}
                     </span>
-                  </motion.button>
-                </HashLink>
+                    <span>{t(route.labelKey)}</span>
+                  </HashLink>
+                </motion.div>
               ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </nav>
+            </nav>
+
+            <div className="flex items-center justify-between border-t border-[var(--color-navigation-border)] pt-5">
+              <p className="text-sm text-slate-400">{t("person.fullName")}</p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={changeLanguage}
+                  aria-label={languageLabel}
+                  className="flex h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--color-navigation-border)] px-3 text-sm font-semibold text-slate-100 hover:bg-[var(--color-neon-soft)]"
+                >
+                  {currentLanguage.toUpperCase()}
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={themeLabel}
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-navigation-border)] text-slate-100 hover:bg-[var(--color-neon-soft)]"
+                >
+                  {theme === "dark" ? <FiSun /> : <FiMoon />}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

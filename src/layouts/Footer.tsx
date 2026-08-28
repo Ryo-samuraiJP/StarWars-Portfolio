@@ -1,8 +1,10 @@
 import { useMediaQuery } from "react-responsive";
 import SocialIcons from "../components/SocialIcons";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 const Footer = () => {
+  const { t } = useTranslation();
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
@@ -27,14 +29,13 @@ const Footer = () => {
         viewport={{ once: true }}
       >
         <p className="sm:text-xl my-2 font-bold font-serif text-yellow-500">
-          Episode VII
+          {t("footer.episode")}
         </p>
         <h1 className="text-yellow-500 star-wars-font text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-          the code awakens
+          {t("footer.title")}
         </h1>
         <p className="mt-4 sm:mx-10 md:mx-16 lg:mx-48 xl:mx-80 text-yellow-500 text-xs sm:text-base">
-          Reach out to me today and let's discuss how I can help you achieve
-          your goals. Let's build something that solves real problems together!
+          {t("footer.invitation")}
         </p>
       </motion.div>
       <motion.div
@@ -65,11 +66,11 @@ const Footer = () => {
         transition={{ delay: isMobile ? 0.5 : 0.65, duration: 1.5 }}
         viewport={{ once: true }}
       >
-        <p>&#169; 2024 Ryoichi (Rio) Homma.</p>
+        <p>{t("footer.copyright", { year: new Date().getFullYear(), name: t("person.fullName") })}</p>
         <div className="flex flex-row justify-center">
-          <p>May the</p>
-          <p className="text-shadow-neon font-semibold">&nbsp;Code&nbsp;</p>
-          <p>be with you.</p>
+          <p>{t("footer.farewellPrefix")}</p>
+          <p className="text-shadow-neon font-semibold">&nbsp;{t("footer.farewellHighlight")}&nbsp;</p>
+          <p>{t("footer.farewellSuffix")}</p>
         </div>
       </motion.div>
     </footer>

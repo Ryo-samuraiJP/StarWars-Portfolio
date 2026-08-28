@@ -7,8 +7,33 @@
   font-family: "StarJedi";
   src: url("/src/assets/fonts/Starjhol.ttf") format("truetype");
 }
+
 .star-wars-font {
   font-family: "StarJedi", sans-serif;
+  text-shadow: 0 1px 2px var(--color-heading-shadow);
+  -webkit-text-stroke: 0.3px var(--color-heading-outline);
+  paint-order: stroke fill;
+}
+
+#credential-timeline .credential-timeline-dot .vertical-timeline-element-icon {
+  top: 13px;
+  left: 10px;
+  width: 20px !important;
+  min-width: 20px;
+  max-width: 20px;
+  height: 20px !important;
+  min-height: 20px;
+  max-height: 20px;
+  margin: 0;
+  box-shadow: none !important;
+}
+
+@media only screen and (min-width: 1170px) {
+  #credential-timeline .credential-timeline-dot .vertical-timeline-element-icon {
+    top: 21px;
+    left: 50%;
+    margin: 0 0 0 -10px;
+  }
 }
 
 /* Custom scrollbar */
@@ -16,13 +41,15 @@
   width: 0.5rem;
   height: 0.5rem;
 }
+
 .scrollbarX::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.55);
+  background-color: var(--color-scrollbar-thumb);
   border-radius: 0.25rem;
   cursor: pointer;
 }
+
 .scrollbarX::-webkit-scrollbar-track {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: var(--color-scrollbar-track);
   border-radius: 0.25rem;
   cursor: pointer;
 }
@@ -33,13 +60,16 @@
   @apply text-gray-500 !important;
   @apply hidden xl:block !important;
 }
+
 .swiper-button-prev:hover,
 .swiper-button-next:hover {
   @apply text-gray-300 transition-all duration-300 ease-in-out !important;
 }
+
 .swiper-pagination-bullet {
   @apply bg-slate-50 -mb-[0.8rem] p-[0.325rem] rounded-full !important;
 }
+
 .swiper-pagination-bullet-active {
   @apply bg-slate-300 transition-all duration-300 ease-in-out !important;
 }

@@ -7,8 +7,10 @@ import NumbersCounter from "./components/NumbersCounter";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
 import { FaCanadianMapleLeaf } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 
 const Home = () => {
+  const { t, i18n } = useTranslation();
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
@@ -35,11 +37,11 @@ const Home = () => {
               transition={{ duration: 1 }}
               viewport={{ once: true }}
             >
-              <p className="sm:ml-7 md:ml-0">Hi, I'm</p>
+              <p className="sm:ml-7 md:ml-0">{t("home.greeting")}</p>
               <p className="text-shadow-neon font-bold text-white">
-                &nbsp;Rio&nbsp;
+                &nbsp;{t("person.displayName")}&nbsp;
               </p>
-              <p>based in Canada&nbsp;</p>
+              <p>{t("home.locationPrefix")}&nbsp;</p>
               <FaCanadianMapleLeaf className="sm:text-lg md:text-2xl text-red-500" />
             </motion.div>
             <motion.div
@@ -59,8 +61,9 @@ const Home = () => {
               viewport={{ once: true }}
             >
               <Typewriter
+                key={i18n.resolvedLanguage}
                 options={{
-                  strings: ["web developer", "software engineer", "ai trainer"],
+                  strings: t("home.roles", { returnObjects: true }) as string[],
                   delay: 50,
                   deleteSpeed: 30,
                   loop: true,
@@ -84,18 +87,7 @@ const Home = () => {
               transition={{ delay: 0.5, duration: 1 }}
               viewport={{ once: true }}
             >
-              Software Engineer, specializing in frontend web development using
-              React, TypeScript, Tailwind CSS, and Framer Motion, with 1 year of
-              experience in AI Trainer where I gained hands-on skills in prompt
-              engineering, analytical researching, fact-checking/verification,
-              LLM evaluation, and Japanese localization. Currently exploring the
-              MERN stack, Terraform, and AWS. I seek opportunities to work with
-              talented teams in building secure and efficient software
-              solutions. I am passionate about learning new technologies and
-              contributing to innovative projects by leveraging my extensive
-              expertise in web development and effective AI prompting.
-              Additionally, I am a huge MLB fan interested in sports science and
-              baseball data analytics!
+              {t("home.summary")}
             </motion.p>
             <div
               className="flex flex-col sm:flex-row items-center gap-10 sm:gap-[19rem] md:gap-[4.5rem] lg:gap-12

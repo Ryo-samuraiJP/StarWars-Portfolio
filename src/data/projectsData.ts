@@ -39,199 +39,177 @@ import { AiOutlineJava } from "react-icons/ai";
 
 export const projectsData = [
   {
-    id: 1,
-    title: "RAG Chatbot in Amazon Bedrock",
-    desc: "RAG chatbot for several use cases solving real problems",
+    id: "rag-chatbot",
     image: rag_chatbot,
-    genre: "AI / ML",
+    genres: ["ai-ml"],
     links: [
       {
         icon: IoLogoGithub,
-        text: "GitHub",
+        action: "github",
         url: "https://github.com/Ryo-samuraiJP/RAG-Chatbot-in-AmazonBedrock",
       },
       {
         icon: SiGoogledrive,
-        text: "Docs",
+        action: "docs",
         url: "https://drive.google.com/file/d/1q_Tdz_m4Zty3XiQAxinzxfZFH6I6k66z/view?usp=sharing",
       },
     ],
     tech_used: [
-      { icon: SiAmazonwebservices, name: "Amazon Bedrock" },
-      { icon: SiAmazons3, name: "Amazon S3" },
-      { icon: SiOpensearch, name: "OpenSearch Serverless" },
+      { icon: SiAmazonwebservices, labelKey: "amazonBedrock" },
+      { icon: SiAmazons3, labelKey: "amazonS3" },
+      { icon: SiOpensearch, labelKey: "openSearchServerless" },
     ],
   },
   {
-    id: 2,
-    title: "StarWars Portfolio",
-    desc: "Modern web portfolio animated by Framer Motion",
+    id: "star-wars-portfolio",
     image: portfolio,
-    genre: "Web",
+    genres: ["web"],
     links: [
-      { icon: IoMdOpen, text: "Live", url: "https://www.ryoichihomma.me/" },
+      { icon: IoMdOpen, action: "live", url: "https://www.ryoichihomma.me/" },
       {
         icon: IoLogoGithub,
-        text: "GitHub",
+        action: "github",
         url: "https://github.com/Ryo-samuraiJP/StarWars-Portfolio",
       },
     ],
     tech_used: [
-      { icon: SiReact, name: "React" },
-      { icon: SiVite, name: "Vite" },
-      { icon: SiTypescript, name: "TypeScript" },
-      { icon: SiTailwindcss, name: "Tailwind CSS" },
-      { icon: TbBrandFramerMotion, name: "Framer Motion" },
-      { icon: TbApi, name: "APIs" },
-      { icon: SiDotenv, name: "Dotenv" },
-      { icon: SiReacthookform, name: "React Hook Form" },
-      { icon: SiZod, name: "Zod" },
-      { icon: SiVercel, name: "Vercel" },
+      { icon: SiReact, labelKey: "react" },
+      { icon: SiVite, labelKey: "vite" },
+      { icon: SiTypescript, labelKey: "typescript" },
+      { icon: SiTailwindcss, labelKey: "tailwindCss" },
+      { icon: TbBrandFramerMotion, labelKey: "framerMotion" },
+      { icon: TbApi, labelKey: "apis" },
+      { icon: SiDotenv, labelKey: "dotenv" },
+      { icon: SiReacthookform, labelKey: "reactHookForm" },
+      { icon: SiZod, labelKey: "zod" },
+      { icon: SiVercel, labelKey: "vercel" },
     ],
   },
   {
-    id: 3,
-    title: "iTone",
-    desc: "Music streaming web application inspired by Spotify",
+    id: "itone",
     image: itone,
-    genre: "Web",
+    genres: ["web"],
     links: [
-      { icon: IoMdOpen, text: "Live", url: "https://itone.vercel.app/" },
+      { icon: IoMdOpen, action: "live", url: "https://itone.vercel.app/" },
       {
         icon: IoLogoGithub,
-        text: "GitHub",
+        action: "github",
         url: "https://github.com/Ryo-samuraiJP/iTone",
       },
     ],
     tech_used: [
-      { icon: SiReact, name: "React" },
-      { icon: SiVite, name: "Vite" },
-      { icon: SiTailwindcss, name: "Tailwind CSS" },
-      { icon: SiJavascript, name: "JavaScript" },
-      { icon: SiVercel, name: "Vercel" },
+      { icon: SiReact, labelKey: "react" },
+      { icon: SiVite, labelKey: "vite" },
+      { icon: SiTailwindcss, labelKey: "tailwindCss" },
+      { icon: SiJavascript, labelKey: "javascript" },
+      { icon: SiVercel, labelKey: "vercel" },
     ],
   },
   {
-    id: 4,
-    title: "AI Visual Doppelganger",
-    desc: "AI-powered image replication web tool",
+    id: "ai-visual-doppelganger",
     image: ai_visual_doppelganger,
-    genre: ["Web", "AI / ML"],
+    genres: ["web", "ai-ml"],
     links: [
       {
         icon: IoMdOpen,
-        text: "Live",
+        action: "live",
         url: "https://ai-visual-doppelganger.onrender.com/",
       },
       {
         icon: IoLogoGithub,
-        text: "GitHub",
+        action: "github",
         url: "https://github.com/Ryo-samuraiJP/AI-Visual-Doppelganger",
       },
       {
         icon: IoLogoYoutube,
-        text: "Demo",
+        action: "demo",
         url: "https://www.youtube.com/watch?v=VT6eddrVVOA&feature=youtu.be",
       },
     ],
     tech_used: [
-      { icon: SiFlask, name: "Flask" },
-      { icon: SiNumpy, name: "NumPy" },
-      { icon: SiPython, name: "Python" },
-      { icon: SiJavascript, name: "JavaScript" },
-      { icon: SiHtml5, name: "HTML" },
-      { icon: SiCss3, name: "CSS" },
-      { icon: SiRender, name: "Render" },
+      { icon: SiFlask, labelKey: "flask" },
+      { icon: SiNumpy, labelKey: "numpy" },
+      { icon: SiPython, labelKey: "python" },
+      { icon: SiJavascript, labelKey: "javascript" },
+      { icon: SiHtml5, labelKey: "html" },
+      { icon: SiCss3, labelKey: "css" },
+      { icon: SiRender, labelKey: "render" },
     ],
   },
   {
-    id: 5,
-    title: "PlateMate",
-    desc: "Food delivery mobile application for Android OS",
+    id: "platemate",
     image: platemate,
-    genre: "Mobile",
+    genres: ["mobile"],
     links: [
       {
         icon: IoLogoGithub,
-        text: "GitHub",
+        action: "github",
         url: "https://github.com/Ryo-samuraiJP/PlateMate",
       },
       {
         icon: IoLogoYoutube,
-        text: "Demo",
+        action: "demo",
         url: "https://www.youtube.com/watch?v=N_yUfrnbgWI&feature=youtu.be",
       },
     ],
     tech_used: [
-      { icon: AiOutlineJava, name: "Java" },
-      { icon: BsFiletypeXml, name: "XML" },
-      { icon: SiAndroidstudio, name: "Android Studio" },
+      { icon: AiOutlineJava, labelKey: "java" },
+      { icon: BsFiletypeXml, labelKey: "xml" },
+      { icon: SiAndroidstudio, labelKey: "androidStudio" },
     ],
   },
   {
-    id: 6,
-    title: "PlateMate Architectural Model",
-    desc: "Food delivery system architectural design",
+    id: "platemate-architecture",
     image: platemate_architecture,
-    genre: "Others",
+    genres: ["other"],
     links: [
       {
         icon: IoLogoGithub,
-        text: "GitHub",
+        action: "github",
         url: "https://github.com/Ryo-samuraiJP/PlateMate?tab=readme-ov-file#architectural-model",
       },
       {
         icon: SiPrezi,
-        text: "Demo",
+        action: "demo",
         url: "https://prezi.com/view/U2BLmG4mcBCIPllKAI79/",
       },
     ],
     tech_used: [
-      { icon: SiUml, name: "UML" },
-      { icon: SiDiagramsdotnet, name: "diagrams.net" },
+      { icon: SiUml, labelKey: "uml" },
+      { icon: SiDiagramsdotnet, labelKey: "diagramsNet" },
     ],
   },
   {
-    id: 7,
-    title: "Campus Network Simulator",
-    desc: "Network infrastructure design for campus",
+    id: "campus-network-simulator",
     image: campus_network_simulator,
-    genre: "Others",
+    genres: ["other"],
     links: [
       {
         icon: IoLogoGithub,
-        text: "GitHub",
+        action: "github",
         url: "https://github.com/Ryo-samuraiJP/Campus-Network-Simulator",
       },
       {
         icon: SiGoogledrive,
-        text: "Docs",
+        action: "docs",
         url: "https://drive.google.com/file/d/1EPAgZVmzu8FohEzQUeSY3xldoKdnoyNy/view?usp=sharing",
       },
       {
         icon: FiDownload,
-        text: "Download",
+        action: "download",
         url: "https://drive.usercontent.google.com/u/0/uc?id=1HVgYZu9RMIlfEn8bxssOG3lytE-uWUOh&export=download/",
       },
     ],
-    tech_used: [{ icon: SiCisco, name: "Cisco Packet Tracer" }],
+    tech_used: [{ icon: SiCisco, labelKey: "ciscoPacketTracer" }],
   },
 ];
 
-export const genres = [
-  // Add "ALL" to the beginning of the array
-  "All",
-  ...Array.from(new Set(projectsData.flatMap((project) => project.genre))),
-];
+export const genres = ["all", "ai-ml", "web", "mobile", "other"];
 
 // Function to filter projects based on genre
 export const filterProjects = (genre: string) => {
-  if (genre === "All") {
+  if (genre === "all") {
     return projectsData;
   }
-  return projectsData.filter((project) =>
-    Array.isArray(project.genre)
-      ? project.genre.includes(genre)
-      : project.genre === genre
-  );
+  return projectsData.filter((project) => project.genres.includes(genre));
 };

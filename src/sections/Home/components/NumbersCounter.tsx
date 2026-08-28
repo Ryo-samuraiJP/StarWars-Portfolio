@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { NumbersCounterAnimation } from "./ui/numbers-counter-animation";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
+import { useTranslation } from "react-i18next";
 
 const NumbersCounter = () => {
+  const { t } = useTranslation();
   // State to store the number of posts on DEV
   const [postCount, setPostCount] = useState<number>();
 
@@ -51,7 +53,7 @@ const NumbersCounter = () => {
             <NumbersCounterAnimation value={5} />+
           </div>
           <p className="w-20 sm:w-36 md:w-40 lg:w-44 font-light text-sm md:text-base text-right sm:text-center">
-            YEARS OF BUILDING SOFTWARE
+            {t("home.stats.softwareYears")}
           </p>
         </motion.div>
         <motion.div
@@ -73,7 +75,7 @@ const NumbersCounter = () => {
             <NumbersCounterAnimation value={15} />
           </div>
           <p className="font-light text-sm md:text-base text-right sm:text-center">
-            CERTIFICATIONS
+            {t("home.stats.certifications")}
           </p>
         </motion.div>
       </div>
@@ -97,7 +99,7 @@ const NumbersCounter = () => {
             <NumbersCounterAnimation value={postCount ?? 0} />
           </div>
           <p className="w-28 md:w-32 font-light text-sm md:text-base text-right sm:text-center">
-            TECH BLOG POSTS ON DEV
+            {t("home.stats.blogPosts")}
           </p>
         </motion.div>
         <motion.div
@@ -119,7 +121,7 @@ const NumbersCounter = () => {
             <NumbersCounterAnimation value={10000} />+
           </div>
           <p className="w-28 font-light text-sm md:text-base text-right sm:text-center">
-            TOTAL POST VIEWS ON DEV
+            {t("home.stats.postViews")}
           </p>
         </motion.div>
       </div>

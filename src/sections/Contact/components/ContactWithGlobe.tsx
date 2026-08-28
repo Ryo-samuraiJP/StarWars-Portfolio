@@ -5,8 +5,10 @@ import { FaLocationDot } from "react-icons/fa6";
 import { Globe } from "./Globe";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
+import { useTranslation } from "react-i18next";
 
 const ContactWithGlobe = () => {
+  const { t } = useTranslation();
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
@@ -26,7 +28,7 @@ const ContactWithGlobe = () => {
       >
         <div className="flex flex-row gap-x-2 items-center justify-center md:justify-normal mb-4 mt-10 lg:mt-11 md:ml-11 lg:ml-20 md:text-lg lg:text-xl font-thin">
           <BsPencilSquare />
-          <p>GET IN TOUCH</p>
+          <p>{t("contact.getInTouch")}</p>
         </div>
         <div className="flex flex-col gap-y-4 text-left text-slate-500">
           <div
@@ -40,10 +42,10 @@ const ContactWithGlobe = () => {
             >
               <div className="flex flex-row gap-x-1 items-center">
                 <FaLinkedin className="text-xl lg:text-2xl" />
-                <span className="sm:text-sm md:text-base">Connect me</span>
+                <span className="sm:text-sm md:text-base">{t("contact.connect")}</span>
               </div>
               <span className="text-[.9rem] lg:text-base hover:underline">
-                @in/ryoichihomma
+                {t("contact.linkedinHandle")}
               </span>
             </a>
           </div>
@@ -58,17 +60,17 @@ const ContactWithGlobe = () => {
             >
               <div className="flex flex-row gap-x-1 items-center">
                 <IoMdMail className="text-xl lg:text-2xl" />
-                <span className="sm:text-sm md:text-base">Email me</span>
+                <span className="sm:text-sm md:text-base">{t("contact.email")}</span>
               </div>
               <span className="text-[.9rem] lg:text-base hover:underline">
-                r.homma.inbox@gmail.com
+                {t("contact.emailAddress")}
               </span>
             </a>
           </div>
           <div className="flex flex-row gap-x-1 z-10 lg:ml-2 group hover:text-slate-300 transition-all duration-300 ease-in-out">
             <FaLocationDot className="text-xl lg:text-2xl" />
             <p className="sm:text-sm md:text-[.9rem] lg:text-base">
-              Based in BC, Canada
+              {t("contact.location")}
             </p>
             <FaCanadianMapleLeaf className="text-xl lg:text-2xl fill-transparent group-hover:fill-red-500 transition-all duration-300 ease-in-out" />
           </div>

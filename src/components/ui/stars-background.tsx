@@ -6,6 +6,8 @@ import React, {
   RefObject,
   useCallback,
 } from "react";
+import { useTheme } from "../../theme/ThemeProvider";
+import { getCssColor } from "../../theme/colors";
 
 interface StarProps {
   x: number;
@@ -13,6 +15,7 @@ interface StarProps {
   radius: number;
   opacity: number;
   twinkleSpeed: number | null;
+  colorIndex: number;
 }
 
 interface StarBackgroundProps {
@@ -32,6 +35,7 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
   maxTwinkleSpeed = 1,
   className,
 }) => {
+  const { theme } = useTheme();
   const [stars, setStars] = useState<StarProps[]>([]);
   const canvasRef: RefObject<HTMLCanvasElement> =
     useRef<HTMLCanvasElement>(null);
@@ -39,15 +43,23 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
   const generateStars = useCallback(
     (width: number, height: number): StarProps[] => {
       const area = width * height;
-      const numStars = Math.floor(area * starDensity);
+      const densityMultiplier = theme === "light" ? 1.25 : 1;
+      const numStars = Math.floor(area * starDensity * densityMultiplier);
       return Array.from({ length: numStars }, () => {
         const shouldTwinkle =
           allStarsTwinkle || Math.random() < twinkleProbability;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: Math.random() * 0.05 + 0.5,
-          opacity: Math.random() * 0.5 + 0.5,
+          radius:
+            theme === "light"
+              ? Math.random() * 0.75 + 0.65
+              : Math.random() * 0.25 + 0.45,
+          opacity:
+            theme === "light"
+              ? Math.random() * 0.2 + 0.8
+              : Math.random() * 0.5 + 0.5,
+          colorIndex: Math.floor(Math.random() * 3),
           twinkleSpeed: shouldTwinkle
             ? minTwinkleSpeed +
               Math.random() * (maxTwinkleSpeed - minTwinkleSpeed)
@@ -61,6 +73,7 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
       twinkleProbability,
       minTwinkleSpeed,
       maxTwinkleSpeed,
+      theme,
     ]
   );
 
@@ -107,13 +120,45 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
     if (!ctx) return;
 
     let animationFrameId: number;
+    const starPalette = [
+      getCssColor("--color-star-primary"),
+      getCssColor("--color-star-secondary"),
+      getCssColor("--color-star-tertiary"),
+    ];
+    const primaryNebula = ctx.createRadialGradient(
+      canvas.width * 0.18,
+      canvas.height * 0.2,
+      0,
+      canvas.width * 0.18,
+      canvas.height * 0.2,
+      Math.max(canvas.width, canvas.height) * 0.72
+    );
+    primaryNebula.addColorStop(0, getCssColor("--color-canvas-nebula-primary"));
+    primaryNebula.addColorStop(1, getCssColor("--color-transparent"));
+
+    const secondaryNebula = ctx.createRadialGradient(
+      canvas.width * 0.82,
+      canvas.height * 0.76,
+      0,
+      canvas.width * 0.82,
+      canvas.height * 0.76,
+      Math.max(canvas.width, canvas.height) * 0.62
+    );
+    secondaryNebula.addColorStop(0, getCssColor("--color-canvas-nebula-secondary"));
+    secondaryNebula.addColorStop(1, getCssColor("--color-transparent"));
 
     const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = getCssColor("--color-canvas-background");
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = primaryNebula;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = secondaryNebula;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
       stars.forEach((star) => {
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${star.opacity})`;
+        ctx.fillStyle = `rgba(${starPalette[star.colorIndex]}, ${star.opacity})`;
         ctx.fill();
 
         if (star.twinkleSpeed !== null) {
@@ -131,12 +176,12 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
-  }, [stars]);
+  }, [stars, theme]);
 
   return (
     <canvas
       ref={canvasRef}
-      className={cn("h-full w-full absolute inset-0", className)}
+      className={cn("h-full w-full absolute inset-0 pointer-events-none", className)}
     />
   );
 };

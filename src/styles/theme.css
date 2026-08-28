@@ -1,0 +1,268 @@
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-white-solid: #ffffff;
+  --color-transparent: transparent;
+  --color-canvas-background: #030304;
+  --color-canvas-nebula-primary: rgba(190, 18, 12, 0.18);
+  --color-canvas-nebula-secondary: rgba(92, 8, 6, 0.26);
+  --color-page-background: var(--color-canvas-background);
+  --color-page-text: #ffffff;
+  --color-neon: #e10600;
+  --color-neon-soft: rgba(225, 6, 0, 0.45);
+  --color-loading: var(--color-accent-yellow);
+  --color-accent-yellow: #eab308;
+  --color-accent-red: #ef4444;
+  --color-status-error: #dc2626;
+  --color-status-success: #16a34a;
+  --color-blue-400: #ff5b4d;
+  --color-blue-800: #991b1b;
+  --color-sky-50: #fff1ef;
+  --color-sky-300: #ff8a7a;
+  --color-sky-500: #ef3026;
+  --color-sky-800: #991b1b;
+  --color-sky-950: #450a0a;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-purple-800: #991b1b;
+  --color-purple-900: #5f0a0a;
+  --color-violet-800: #7f1d1d;
+  --color-indigo-500: #dc2626;
+  --color-card-accent: rgb(122, 18, 15);
+  --color-card-accent-80: rgba(92, 12, 10, 0.82);
+  --color-card-accent-65: rgba(196, 32, 25, 0.65);
+  --color-card-accent-50: rgba(196, 32, 25, 0.5);
+  --color-card-accent-fade: rgba(48, 5, 5, 0.12);
+  --color-project-accent: rgb(122, 18, 15);
+  --color-project-accent-80: rgba(92, 12, 10, 0.82);
+  --color-project-accent-65: rgba(196, 32, 25, 0.65);
+  --color-project-accent-50: rgba(196, 32, 25, 0.5);
+  --color-project-accent-fade: rgba(48, 5, 5, 0.12);
+  --color-project-surface: rgba(17, 13, 14, 0.84);
+  --color-project-surface-hover: rgba(24, 16, 17, 0.92);
+  --color-project-border: rgba(255, 255, 255, 0.12);
+  --color-project-border-hover: rgba(255, 91, 77, 0.42);
+  --color-project-image-border: rgba(255, 255, 255, 0.16);
+  --color-project-shadow: rgba(0, 0, 0, 0.26);
+  --color-project-control-background: rgba(255, 255, 255, 0.035);
+  --color-project-control-border: rgba(255, 255, 255, 0.18);
+  --color-project-accent-soft: rgba(225, 6, 0, 0.12);
+  --color-project-tabs-surface: rgba(13, 10, 11, 0.72);
+  --color-project-tab-active: rgba(225, 6, 0, 0.14);
+  --color-project-tab-border: rgba(255, 91, 77, 0.34);
+  --color-navigation-background: rgba(12, 4, 4, 0.8);
+  --color-navigation-overlay: rgba(5, 2, 2, 0.97);
+  --color-navigation-border: rgba(255, 91, 77, 0.32);
+  --color-navigation-accent: #ff5b4d;
+  --color-navigation-shadow: rgba(225, 6, 0, 0.2);
+  --color-theme-toast-background: rgba(12, 4, 4, 0.9);
+  --color-theme-toast-accent: #ff5b4d;
+  --color-theme-toast-border: rgba(255, 91, 77, 0.38);
+  --color-theme-toast-glow: rgba(225, 6, 0, 0.2);
+  --color-social-icon: rgb(255, 210, 204);
+  --color-social-border-hover: rgba(255, 255, 255, 0.55);
+  --color-social-hover-background: rgba(255, 255, 255, 0.08);
+  --color-tooltip-background: rgba(15, 18, 24, 0.96);
+  --color-tooltip-text: #f8fafc;
+  --color-tooltip-border: rgba(255, 255, 255, 0.14);
+  --color-resume-background: rgba(8, 5, 6, 0.24);
+  --color-resume-accent: rgba(225, 6, 0, 0.14);
+  --color-resume-border: rgba(255, 91, 77, 0.42);
+  --color-timeline-control: #8a9198;
+  --color-timeline-dot: #ff5b4d;
+  --color-heading-shadow: rgba(0, 0, 0, 0.55);
+  --color-heading-outline: rgba(0, 0, 0, 0.72);
+  --color-scroll-shadow: rgba(42, 84, 112, 0.4);
+  --color-profile-inset: rgba(225, 225, 225, 0.3);
+  --color-scrollbar-thumb: rgba(255, 255, 255, 0.55);
+  --color-scrollbar-track: rgba(255, 255, 255, 0.3);
+  --color-star-primary: 255, 248, 214;
+  --color-star-secondary: 255, 183, 77;
+  --color-star-tertiary: 255, 255, 255;
+  --color-shooting-star: #ff3b30;
+  --color-shooting-trail: #ff9f0a;
+  --color-meteor-shadow: #ffffff10;
+  --color-button-gradient-edge: #000103;
+  --color-button-gradient-center: #1e2631;
+  --color-icon-cloud-background: #080510;
+  --color-icon-cloud-fallback: #ffffff;
+  --color-icon-cloud-outline: #0000;
+  --color-mask-clear: rgba(0, 0, 0, 0);
+  --color-mask-solid: rgba(0, 0, 0, 1);
+  --color-globe-base: 1, 1, 1;
+  --color-globe-marker: 1, 0.08, 0.04;
+  --color-globe-glow: 0.8, 0.8, 0.8;
+
+  --color-brand-linkedin: #0a66c2;
+  --color-brand-github: #6e5494;
+  --color-brand-dev: #0a0a0a;
+  --color-brand-youtube: #ff0000;
+  --color-brand-email: #00b2ff;
+  --color-brand-react: #61dafb;
+  --color-brand-typescript: #3178c6;
+  --color-brand-javascript: #f7df1e;
+  --color-brand-tailwind: #06b6d4;
+  --color-brand-css: #1572b6;
+  --color-brand-html: #e34f26;
+  --color-brand-node: #5fa04e;
+  --color-brand-express: #fcfcfcfc;
+  --color-brand-mongodb: #47a248;
+  --color-brand-oracle: #c74634;
+  --color-brand-python: #3776ab;
+  --color-brand-aws: #ff9000;
+  --color-brand-git: #f05032;
+  --color-brand-github-skill: #8730a5;
+  --color-brand-github-actions: #2088ff;
+  --color-brand-terraform: #844fba;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-black: #ffffff;
+  --color-white: #111827;
+  --color-white-solid: #ffffff;
+  --color-canvas-background: #e4edf2;
+  --color-canvas-nebula-primary: rgba(52, 130, 201, 0.14);
+  --color-canvas-nebula-secondary: rgba(46, 145, 124, 0.12);
+  --color-page-background: var(--color-canvas-background);
+  --color-page-text: #1f2a32;
+  --color-neon: #1565c0;
+  --color-neon-soft: rgba(21, 101, 192, 0.24);
+  --color-loading: var(--color-accent-yellow);
+  --color-accent-yellow: #facc15;
+  --color-blue-400: #2878c7;
+  --color-blue-800: #174f88;
+  --color-sky-50: #eef8ff;
+  --color-sky-300: #61a9df;
+  --color-sky-500: #2878c7;
+  --color-sky-800: #19558f;
+  --color-sky-950: #12334e;
+  --color-slate-50: #172033;
+  --color-slate-100: #1f2937;
+  --color-slate-300: #334155;
+  --color-slate-400: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-600: #94a3b8;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-gray-100: #1f2937;
+  --color-gray-200: #334155;
+  --color-gray-300: #475569;
+  --color-gray-400: #64748b;
+  --color-gray-500: #64748b;
+  --color-gray-600: #cbd5e1;
+  --color-gray-700: #dbe3ee;
+  --color-purple-800: #286e94;
+  --color-purple-900: #245a75;
+  --color-violet-800: #327d6a;
+  --color-indigo-500: #2878c7;
+  --color-card-accent: rgb(55, 112, 165);
+  --color-card-accent-80: rgba(214, 230, 240, 0.92);
+  --color-card-accent-65: rgba(55, 112, 165, 0.55);
+  --color-card-accent-50: rgba(55, 112, 165, 0.36);
+  --color-card-accent-fade: rgba(228, 237, 242, 0.88);
+  --color-project-accent: rgb(45, 139, 120);
+  --color-project-accent-80: rgba(207, 231, 225, 0.94);
+  --color-project-accent-65: rgba(45, 139, 120, 0.52);
+  --color-project-accent-50: rgba(45, 139, 120, 0.35);
+  --color-project-accent-fade: rgba(227, 238, 235, 0.9);
+  --color-project-surface: rgba(250, 252, 253, 0.78);
+  --color-project-surface-hover: rgba(255, 255, 255, 0.92);
+  --color-project-border: rgba(31, 74, 92, 0.14);
+  --color-project-border-hover: rgba(45, 139, 120, 0.48);
+  --color-project-image-border: rgba(31, 74, 92, 0.16);
+  --color-project-shadow: rgba(39, 70, 83, 0.11);
+  --color-project-control-background: rgba(255, 255, 255, 0.42);
+  --color-project-control-border: rgba(31, 74, 92, 0.2);
+  --color-project-accent-soft: rgba(45, 139, 120, 0.1);
+  --color-project-tabs-surface: rgba(250, 252, 253, 0.68);
+  --color-project-tab-active: rgba(45, 139, 120, 0.12);
+  --color-project-tab-border: rgba(45, 139, 120, 0.3);
+  --color-navigation-background: rgba(222, 234, 241, 0.92);
+  --color-navigation-overlay: rgba(231, 239, 244, 0.98);
+  --color-navigation-border: rgba(21, 101, 192, 0.28);
+  --color-navigation-accent: #1565c0;
+  --color-navigation-shadow: rgba(21, 101, 192, 0.18);
+  --color-theme-toast-background: rgba(240, 247, 251, 0.92);
+  --color-theme-toast-accent: #1565c0;
+  --color-theme-toast-border: rgba(21, 101, 192, 0.3);
+  --color-theme-toast-glow: rgba(21, 101, 192, 0.16);
+  --color-social-icon: rgb(21, 101, 192);
+  --color-social-border-hover: rgba(21, 101, 192, 0.38);
+  --color-social-hover-background: rgba(255, 255, 255, 0.55);
+  --color-tooltip-background: rgba(255, 255, 255, 0.96);
+  --color-tooltip-text: #1f2937;
+  --color-tooltip-border: rgba(21, 101, 192, 0.18);
+  --color-resume-background: rgba(255, 255, 255, 0.2);
+  --color-resume-accent: rgba(21, 101, 192, 0.1);
+  --color-resume-border: rgba(21, 101, 192, 0.42);
+  --color-timeline-control: #52606d;
+  --color-timeline-dot: #1565c0;
+  --color-heading-shadow: rgba(24, 45, 60, 0.48);
+  --color-heading-outline: rgba(83, 62, 0, 0.72);
+  --color-scrollbar-thumb: rgba(51, 65, 85, 0.5);
+  --color-scrollbar-track: rgba(148, 163, 184, 0.28);
+  --color-star-primary: 166, 105, 0;
+  --color-star-secondary: 24, 95, 170;
+  --color-star-tertiary: 30, 125, 105;
+  --color-shooting-star: #1565c0;
+  --color-shooting-trail: #2f8c7c;
+  --color-button-gradient-edge: #c9c5be;
+  --color-button-gradient-center: #e5e2dc;
+  --color-icon-cloud-background: #e4edf2;
+  --color-icon-cloud-fallback: #263742;
+  --color-globe-base: 0.35, 0.4, 0.5;
+  --color-globe-marker: 0.1, 0.45, 1;
+  --color-globe-glow: 0.75, 0.8, 0.9;
+}
+
+html,
+body {
+  background: transparent;
+  color: var(--color-page-text);
+  transition: color 650ms ease;
+}
+
+::view-transition-old(root) {
+  animation: theme-fade-out 650ms ease-in-out both;
+}
+
+::view-transition-new(root) {
+  animation: theme-fade-in 650ms ease-in-out both;
+}
+
+@keyframes theme-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes theme-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+}

@@ -1,12 +1,14 @@
 import { z } from "zod";
+import { TFunction } from "i18next";
 
 // Define object schema for contact form data validation
-export const contactFormSchema = z.object({
-  name: z.string().min(1, "Name is required"),
-  email: z.string().min(1, "Email is required").email(),
-  subject: z.string().min(1, "Subject is required"),
-  message: z.string().min(1, "Message is required"),
-});
+export const createContactFormSchema = (t: TFunction) =>
+  z.object({
+    name: z.string().min(1, t("contact.form.validation.name")),
+    email: z.string().min(1, t("contact.form.validation.email")).email(t("contact.form.validation.emailInvalid")),
+    subject: z.string().min(1, t("contact.form.validation.subject")),
+    message: z.string().min(1, t("contact.form.validation.message")),
+  });
 
 // Infer TypeScript type from schema object
-export type TContactFormSchema = z.infer<typeof contactFormSchema>;
+export type TContactFormSchema = z.infer<ReturnType<typeof createContactFormSchema>>;

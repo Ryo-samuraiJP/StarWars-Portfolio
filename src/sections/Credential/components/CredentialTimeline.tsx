@@ -9,8 +9,10 @@ import { FaPlus } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { IoMdClose } from "react-icons/io";
 import ShiningButton from "../../TechBlog/components/ShiningButton";
+import { useTranslation } from "react-i18next";
 
 const CredentialTimeline = () => {
+  const { t } = useTranslation();
   const [credential, setCredential] = useState(credentialsData.slice(-4)); // the last four of credentials that are loaded initially
   const [, setHasMore] = useState(true); // to check if there are more credentials to load
   const [isExpanded, setIsExpanded] = useState(false); // to check if the credentials are expanded
@@ -40,53 +42,47 @@ const CredentialTimeline = () => {
 
   return (
     <>
-      <VerticalTimeline layout={"2-columns"}>
+      <div id="credential-timeline">
+        <VerticalTimeline layout={"2-columns"}>
         {/* Loop through the credentialsData array and display each credential as a VerticalTimelineElement */}
         {[...credential].reverse().map((credential, index) => (
           <VerticalTimelineElement
             key={index}
-            className="vertical-timeline-element--work text-left"
+            className="credential-timeline-dot vertical-timeline-element--work text-left"
             contentStyle={{
               background:
-                "linear-gradient(180deg, rgba(75,30,133,0.8), rgba(75,30,133,0.01))",
-              color: "rgb(203, 213, 225)",
+                "linear-gradient(180deg, var(--color-card-accent-80), var(--color-card-accent-fade))",
+              color: "var(--color-slate-300)",
             }}
             contentArrowStyle={{
-              borderRight: `0.75rem solid rgba(75,30,133,0.65)`,
+              borderRight: "0.75rem solid var(--color-card-accent-65)",
             }}
-            date={credential.date}
-            icon={
-              credential.icon && (
-                <img
-                  src={credential.icon}
-                  alt={"credential icon"}
-                  className="w-full h-full object-cover rounded-full"
-                />
-              )
-            }
+            date={t(`credentials.items.${credential.id}.date`)}
+            icon={<span aria-hidden="true" />}
             iconStyle={{
-              background: "#fff",
+              background: "var(--color-white-solid)",
+              boxShadow: "none",
             }}
           >
             <div className="vertical-timeline-element-title text-base md:text-lg text-slate-100 font-bold">
-              {credential.title}
+              {t(`credentials.items.${credential.id}.title`)}
             </div>
             <div className="flex flex-col md:flex-row md:gap-5 text-sm md:text-base italic">
               <div className="vertical-timeline-element-subtitle">
-                {credential.organization}
+                {t(`credentials.items.${credential.id}.organization`)}
               </div>
-              {credential.location && (
+              {t(`credentials.items.${credential.id}.location`, { defaultValue: "" }) && (
                 <div className="flex flex-row items-center gap-1">
                   <div>
                     <FaLocationDot />
                   </div>
-                  <div>{credential.location}</div>
+                  <div>{t(`credentials.items.${credential.id}.location`)}</div>
                 </div>
               )}
             </div>
             <div className="vertical-timeline-element-title text-sm py-3">
-              {credential.desc &&
-                credential.desc.split("\n").map((bulletPnt, i) => (
+              {t(`credentials.items.${credential.id}.description`, { defaultValue: "" }) &&
+                t(`credentials.items.${credential.id}.description`).split("\n").map((bulletPnt, i) => (
                   // Display each bullet point in a separate div for proper line breaks
                   <div key={i} className="mb-2">
                     {bulletPnt}
@@ -96,7 +92,7 @@ const CredentialTimeline = () => {
             <div className="grid md:grid-cols-2">
               {credential.skills && credential.skills.length > 0 && (
                 <div className="flex items-center">
-                  <span className="text-sm md:font-medium">Skills:</span>
+                  <span className="text-sm md:font-medium">{t("credentials.skills")}</span>
                   {/* Display skill icons with horizontal scrolling on small screens */}
                   <div
                     className="flex flex-row gap-x-1.5 ml-2 scrollbarX
@@ -117,43 +113,24 @@ const CredentialTimeline = () => {
                     target="_blank"
                     className="text-xs sm:text-sm md:text-base"
                   >
-                    <ShiningButton text="See Certification" />
+                    <ShiningButton text={t("credentials.seeCertification")} />
                   </a>
                 )}
               </div>
             </div>
           </VerticalTimelineElement>
         ))}
-        {/* Add a button to toggle the credential */}
-        <VerticalTimelineElement
-          iconStyle={{
-            background: "linear-gradient(180deg, rgb(75,30,133), rgb(0, 0, 0))",
-            color: "#fff",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-          icon={
-            <button
-              onClick={toggleCredential}
-              className="flex"
-              ref={loadMoreRef} // Reference to the "Load more" button
-            >
-              {isExpanded ? (
-                <div className="flex items-center gap-x-28 lg:gap-x-[8.25rem]">
-                  <IoMdClose className="-mb-2.5 md:mb-3" />
-                  <div className="font-semibold text-[#8a9198]">Close</div>
-                </div>
-              ) : (
-                <div className="flex items-center w-max gap-x-36 lg:gap-x-[10.5rem]">
-                  <FaPlus className="-mb-2.5 md:mb-3" />
-                  <div className="font-semibold text-[#8a9198]">Load more</div>
-                </div>
-              )}
-            </button>
-          }
-        />
-      </VerticalTimeline>
+        </VerticalTimeline>
+      </div>
+      <button
+        type="button"
+        onClick={toggleCredential}
+        ref={loadMoreRef}
+        className="mx-auto mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--color-navigation-border)] bg-transparent px-5 py-2 text-sm font-semibold text-[var(--color-timeline-control)] shadow-none transition-colors hover:border-[var(--color-navigation-accent)] hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+      >
+        {isExpanded ? <IoMdClose aria-hidden="true" /> : <FaPlus aria-hidden="true" />}
+        <span>{t(isExpanded ? "credentials.close" : "credentials.loadMore")}</span>
+      </button>
     </>
   );
 };

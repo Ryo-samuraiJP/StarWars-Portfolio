@@ -18,7 +18,7 @@ import {
 } from "react-icons/si";
 
 export interface Skill {
-  name: string;
+  labelKey: string;
   icon: React.ComponentType<{ size: string; color: string }>;
   color: string;
   size: string;
@@ -27,114 +27,114 @@ export interface Skill {
 export const skillsData = [
   {
     id: 1,
-    category: "Frontend Development",
+    category: "frontend",
     skills: [
       {
-        name: "React",
+        labelKey: "react",
         icon: SiReact,
-        color: "#61DAFB",
+        color: "var(--color-brand-react)",
         progress: 80,
       },
       {
-        name: "TypeScript",
+        labelKey: "typescript",
         icon: SiTypescript,
-        color: "#3178C6",
+        color: "var(--color-brand-typescript)",
         progress: 80,
       },
       {
-        name: "JavaScript",
+        labelKey: "javascript",
         icon: SiJavascript,
-        color: "#F7DF1E",
+        color: "var(--color-brand-javascript)",
         progress: 90,
       },
       {
-        name: "Tailwind",
+        labelKey: "tailwindCss",
         icon: SiTailwindcss,
-        color: "#06B6D4",
+        color: "var(--color-brand-tailwind)",
         progress: 90,
       },
       {
-        name: "CSS3",
+        labelKey: "css3",
         icon: SiCss3,
-        color: "#1572B6",
+        color: "var(--color-brand-css)",
         progress: 90,
       },
       {
-        name: "HTML5",
+        labelKey: "html5",
         icon: SiHtml5,
-        color: "#E34F26",
+        color: "var(--color-brand-html)",
         progress: 95,
       },
     ],
   },
   {
     id: 2,
-    category: "Backend Development",
+    category: "backend",
     skills: [
       {
-        name: "Node.js",
+        labelKey: "nodejs",
         icon: SiNodedotjs,
-        color: "#5FA04E",
+        color: "var(--color-brand-node)",
         progress: 60,
       },
       {
-        name: "Express.js",
+        labelKey: "expressjs",
         icon: SiExpress,
-        color: "#FCFCFCFC",
+        color: "var(--color-brand-express)",
         progress: 60,
       },
       {
-        name: "MongoDB",
+        labelKey: "mongodb",
         icon: SiMongodb,
-        color: "#47A248",
+        color: "var(--color-brand-mongodb)",
         progress: 50,
       },
       {
-        name: "OracleDB",
+        labelKey: "oracleDb",
         icon: SiOracle,
-        color: "#C74634",
+        color: "var(--color-brand-oracle)",
         progress: 60,
       },
       {
-        name: "Python",
+        labelKey: "python",
         icon: SiPython,
-        color: "#3776AB",
+        color: "var(--color-brand-python)",
         progress: 50,
       },
     ],
   },
   {
     id: 3,
-    category: "Cloud & DevOps",
+    category: "cloud-devops",
     skills: [
       {
-        name: "AWS",
+        labelKey: "aws",
         icon: SiAmazonwebservices,
-        color: "#FF9000",
+        color: "var(--color-brand-aws)",
         progress: 40,
       },
       {
-        name: "Git",
+        labelKey: "git",
         icon: SiGit,
-        color: "#F05032",
+        color: "var(--color-brand-git)",
         progress: 70,
       },
       {
-        name: "GitHub",
+        labelKey: "github",
         icon: SiGithub,
-        color: "#8730A5",
+        color: "var(--color-brand-github-skill)",
         progress: 80,
       },
       {
-        name: "GitHub Actions",
+        labelKey: "githubActions",
         icon: SiGithubactions,
-        color: "#2088FF",
+        color: "var(--color-brand-github-actions)",
         progress: 50,
       },
       {
-        name: "Terraform",
+        labelKey: "terraform",
         icon: SiTerraform,
-        color: "#844FBA",
+        color: "var(--color-brand-terraform)",
         progress: 40,
       },
     ],

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { useTheme } from "next-themes";
+import { useTheme } from "../../../../theme/ThemeProvider";
+import { getCssColor } from "../../../../theme/colors";
 import {
   Cloud,
   fetchSimpleIcons,
@@ -28,7 +29,7 @@ export const cloudProps: Omit<ICloud, "children"> = {
     initial: [0.1, -0.1],
     clickToFront: 500,
     tooltipDelay: 0,
-    outlineColour: "#0000",
+    outlineColour: "var(--color-icon-cloud-outline)",
     maxSpeed: 0.04,
     minSpeed: 0.02,
     // dragControl: false,
@@ -36,8 +37,8 @@ export const cloudProps: Omit<ICloud, "children"> = {
 };
 
 export const renderCustomIcon = (icon: SimpleIcon, theme: string) => {
-  const bgHex = theme === "light" ? "#f3f2ef" : "#080510";
-  const fallbackHex = theme === "light" ? "#6e6e73" : "#ffffff";
+  const bgHex = getCssColor("--color-icon-cloud-background");
+  const fallbackHex = getCssColor("--color-icon-cloud-fallback");
   const minContrastRatio = theme === "dark" ? 2 : 1.2;
 
   return renderSimpleIcon({
@@ -74,7 +75,7 @@ export function IconCloud({ iconSlugs }: DynamicCloudProps) {
     if (!data) return null;
 
     return Object.values(data.simpleIcons).map((icon) =>
-      renderCustomIcon(icon, theme || "light")
+      renderCustomIcon(icon, theme)
     );
   }, [data, theme]);
 

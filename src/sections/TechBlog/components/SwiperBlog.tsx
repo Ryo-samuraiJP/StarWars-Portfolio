@@ -15,6 +15,7 @@ import ShiningButton from "./ShiningButton";
 import { IoMdOpen, IoMdTime } from "react-icons/io";
 import { FaRegComment, FaRegHeart } from "react-icons/fa";
 import { fetchDevPosts } from "../../../api/fetchPostsWithDevApi";
+import { useTranslation } from "react-i18next";
 
 // DEV.to API response type definition
 interface Post {
@@ -31,6 +32,7 @@ interface Post {
 }
 
 const SwiperBlog: React.FC = () => {
+  const { t, i18n } = useTranslation();
   // State to store the fetched posts from DEV.to API
   const [posts, setPosts] = useState<Post[]>([]);
   // State to store the number of slides per view based on the screen width
@@ -109,7 +111,7 @@ const SwiperBlog: React.FC = () => {
             key={post.id}
             className="mb-10 mt-3 2xl:mt-5 border-2 border-gray-600 rounded-lg relative"
           >
-            <div className="rounded-md bg-gradient-to-br from-[rgba(75,30,133,0.8)] to-[rgba(75,30,133,0.01)]">
+            <div className="rounded-md bg-gradient-to-br from-[var(--color-card-accent-80)] to-[var(--color-card-accent-fade)]">
               {post.cover_image && (
                 <img
                   src={post.cover_image}
@@ -130,11 +132,11 @@ const SwiperBlog: React.FC = () => {
                 </div>
                 <div className="flex gap-1 items-center">
                   <IoMdTime className="size-4 mt-[0.125rem]" />
-                  {post.reading_time_minutes} min read
+                  {t("blog.minutesToRead", { count: post.reading_time_minutes })}
                 </div>
               </div>
               <div className="font-light my-1">
-                <FormattedDate published_at={post.published_at} />
+                <FormattedDate published_at={post.published_at} locale={i18n.resolvedLanguage} />
               </div>
               <p className="italic text-left px-4 text-gray-100">
                 {post.description}
@@ -143,24 +145,22 @@ const SwiperBlog: React.FC = () => {
                 <div className="text-sm items-center py-5">
                   <ShiningButton
                     icon={<IoMdOpen className="text-lg" />}
-                    text="Read more on DEV"
+                    text={t("blog.readMore")}
                   />
                 </div>
               </a>
             </div>
           </SwiperSlide>
         ))}
-        <div className="swiper-button-prev -ml-3 pb-10"></div>
-        <div className="swiper-button-next -mr-3 pb-10"></div>
+        <div className="swiper-button-prev -ml-3 pb-10" aria-label={t("blog.previous")}></div>
+        <div className="swiper-button-next -mr-3 pb-10" aria-label={t("blog.next")}></div>
       </Swiper>
     </>
   );
 };
 
 // Format the published date
-const FormattedDate: React.FC<{ published_at: string }> = ({
-  published_at,
-}) => {
+const FormattedDate: React.FC<{ published_at: string; locale?: string }> = ({ published_at, locale }) => {
   const [formattedDate, setFormattedDate] = useState("");
 
   useEffect(() => {
@@ -170,8 +170,8 @@ const FormattedDate: React.FC<{ published_at: string }> = ({
       month: "short",
       day: "numeric",
     };
-    setFormattedDate(date.toLocaleDateString("en-US", options));
-  }, [published_at]);
+    setFormattedDate(date.toLocaleDateString(locale, options));
+  }, [published_at, locale]);
 
   return (
     <p className="text-left text-sm text-gray-200 px-4 py-1">{formattedDate}</p>

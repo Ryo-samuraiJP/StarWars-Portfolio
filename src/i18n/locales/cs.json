@@ -1,0 +1,82 @@
+{
+  "meta": {"title": "Ryoichi (Rio) Homma – Portfolio", "description": "Portfolio softwarového inženýra Ryoichiho (Rio) Hommy"},
+  "controls": {"language": "Jazyk", "theme": "Motiv", "switchToEnglish": "Přepnout do angličtiny", "switchToCzech": "Přepnout do češtiny", "switchToLight": "Přepnout na světlý motiv", "switchToDark": "Přepnout na tmavý motiv", "openMenu": "Otevřít navigační nabídku", "closeMenu": "Zavřít navigační nabídku", "lightThemeMessage": "May the Force be with you", "darkThemeMessage": "The power of the dark side"},
+  "loading": {"lineOne": "Kdysi dávno v jedné předaleké galaxii,", "lineTwo": "daleko odsud...."},
+  "person": {"firstName": "ryoichi", "lastName": "homma", "displayName": "Rio", "fullName": "Ryoichi (Rio) Homma"},
+  "navigation": {"home": "Domů", "projects": "Projekty", "skills": "Technologie", "services": "Služby", "credentials": "Zkušenosti", "blog": "Technický blog", "contact": "Kontakt"},
+  "home": {
+    "greeting": "Ahoj, jsem",
+    "locationPrefix": "a žiji v Kanadě",
+    "roles": ["webový vývojář", "softwarový inženýr", "AI trenér"],
+    "summary": "Jsem softwarový inženýr se zaměřením na frontendový vývoj v Reactu, TypeScriptu, Tailwind CSS a Framer Motion. Jako AI trenér jsem získal praktické zkušenosti s prompt engineeringem, analytickým výzkumem, ověřováním faktů, hodnocením velkých jazykových modelů a japonskou lokalizací. Aktuálně se věnuji MERN stacku, Terraformu a AWS. Hledám příležitosti spolupracovat s talentovanými týmy na bezpečných a efektivních softwarových řešeních. Baví mě učit se nové technologie a přispívat k inovativním projektům. Jsem také velkým fanouškem MLB a zajímám se o sportovní vědu a analýzu baseballových dat!",
+    "downloadResume": "Stáhnout životopis",
+    "profileImageAlt": "Portrét Ria Hommy",
+    "saturnImageAlt": "Saturn",
+    "scrollDown": "Přejít na další sekci",
+    "stats": {"softwareYears": "LET TVORBY SOFTWARU", "certifications": "CERTIFIKACÍ", "blogPosts": "ČLÁNKŮ NA DEV", "postViews": "CELKOVÝCH ZOBRAZENÍ NA DEV"}
+  },
+  "section": {
+    "projects": {"episode": "Epizoda I", "title": "projekty", "subtitle": "Vybrané projekty rozdělené podle zaměření"},
+    "skills": {"episode": "Epizoda II", "title": "technologie", "subtitle": "Přehled dovedností a hlavních technologií"},
+    "services": {"episode": "Epizoda III", "title": "služby", "subtitle": "Co nabízím a jak mohu přispět k vašim projektům"},
+    "credentials": {"episode": "Epizoda IV", "title": "zkušenosti", "subtitle": "Profesní a vzdělávací zkušenosti a certifikace"},
+    "blog": {"episode": "Epizoda V", "title": "technický blog", "subtitle": "Nejnovější příspěvky na DEV Community"},
+    "contact": {"episode": "Epizoda VI", "title": "kontakt", "subtitle": "Neváhejte se ozvat s jakýmkoli dotazem"}
+  },
+  "projects": {
+    "categories": {"all": "Vše", "ai-ml": "AI / ML", "web": "Web", "mobile": "Mobilní", "other": "Ostatní"},
+    "techUsed": "Použité technologie:", "imageAlt": "Náhled projektu {{project}}",
+    "items": {
+      "rag-chatbot": {"title": "RAG chatbot v Amazon Bedrock", "description": "RAG chatbot řešící praktické úlohy v několika oblastech"},
+      "star-wars-portfolio": {"title": "Star Wars portfolio", "description": "Moderní webové portfolio s animacemi ve Framer Motion"},
+      "itone": {"title": "iTone", "description": "Webová aplikace pro streamování hudby inspirovaná Spotify"},
+      "ai-visual-doppelganger": {"title": "AI Visual Doppelganger", "description": "Webový nástroj pro replikaci obrázků pomocí AI"},
+      "platemate": {"title": "PlateMate", "description": "Mobilní aplikace pro rozvoz jídla v systému Android"},
+      "platemate-architecture": {"title": "Architektonický model PlateMate", "description": "Návrh architektury systému pro rozvoz jídla"},
+      "campus-network-simulator": {"title": "Simulátor kampusové sítě", "description": "Návrh síťové infrastruktury pro univerzitní kampus"}
+    },
+    "actions": {"github": "GitHub", "docs": "Dokumentace", "live": "Otevřít", "demo": "Ukázka", "download": "Stáhnout"}
+  },
+  "skills": {"categories": {"frontend": "Frontendový vývoj", "backend": "Backendový vývoj", "cloud-devops": "Cloud a DevOps"}, "progressLabel": "Úroveň dovednosti {{skill}}: {{progress}} procent"},
+  "technologies": {
+    "react": "React", "typescript": "TypeScript", "javascript": "JavaScript", "tailwindCss": "Tailwind CSS", "css": "CSS", "css3": "CSS3", "html": "HTML", "html5": "HTML5", "nodejs": "Node.js", "expressjs": "Express.js", "mongodb": "MongoDB", "oracleDb": "OracleDB", "python": "Python", "aws": "AWS", "git": "Git", "github": "GitHub", "githubActions": "GitHub Actions", "terraform": "Terraform", "amazonBedrock": "Amazon Bedrock", "amazonS3": "Amazon S3", "openSearchServerless": "OpenSearch Serverless", "vite": "Vite", "framerMotion": "Framer Motion", "apis": "API", "dotenv": "Dotenv", "reactHookForm": "React Hook Form", "zod": "Zod", "vercel": "Vercel", "flask": "Flask", "numpy": "NumPy", "render": "Render", "java": "Java", "xml": "XML", "androidStudio": "Android Studio", "uml": "UML", "diagramsNet": "diagrams.net", "ciscoPacketTracer": "Cisco Packet Tracer"
+  },
+  "services": {"items": {
+    "frontend": {"title": "Frontendový vývoj", "description": "Tvořím animovaná, responzivní a uživatelsky přívětivá rozhraní v Reactu, TypeScriptu, JavaScriptu, Tailwind CSS a Framer Motion. Zaměřuji se na vizuálně působivý a efektivní design."},
+    "backend": {"title": "Backendový vývoj", "description": "Vyvíjím robustní serverové aplikace v Node.js, Express.js a Pythonu se spolehlivými API, optimalizovaným výkonem a bezproblémovým napojením na frontend."},
+    "database": {"title": "Správa databází", "description": "Navrhuji a spravuji SQL a NoSQL databáze, například Oracle, MySQL a MongoDB. Dbám na integritu dat, výkon a efektivní zpracování."},
+    "architecture": {"title": "Návrh agilní architektury", "description": "Navrhuji softwarové architektonické modely pomocí UML a diagramů. Agilní postupy využívám pro efektivní vývoj a spolupráci."}
+  }},
+  "credentials": {
+    "skills": "Dovednosti:", "seeCertification": "Zobrazit certifikát", "close": "Zavřít", "loadMore": "Načíst další", "iconAlt": "Logo organizace {{organization}}",
+    "items": {
+      "1": {"title": "Diplom z informatiky", "date": "Dub 2024", "organization": "Thompson Rivers University", "location": "Kamloops, BC, Kanada", "description": "Vybudoval jsem si pevné základy softwarového inženýrství, datových struktur a algoritmů, počítačových sítí a systémů. Zkušenosti s programovacími jazyky jsem získal při tvorbě praktických projektů."},
+      "2": {"title": "Základní školení Git", "date": "Srp 2024", "organization": "LinkedIn"},
+      "3": {"title": "Základní školení Tailwind CSS 3", "date": "Srp 2024", "organization": "LinkedIn"},
+      "4": {"title": "Profesní certifikát Základy JavaScriptu", "date": "Srp 2024", "organization": "Mozilla"},
+      "5": {"title": "Základní školení React.js", "date": "Srp 2024", "organization": "LinkedIn"},
+      "6": {"title": "React.js: Tvorba uživatelského rozhraní", "date": "Srp 2024", "organization": "LinkedIn"},
+      "7": {"title": "React Hooks", "date": "Srp 2024", "organization": "LinkedIn"},
+      "8": {"title": "Základní školení Node.js", "date": "Zář 2024", "organization": "LinkedIn"},
+      "9": {"title": "npm: Správce balíčků", "date": "Zář 2024", "organization": "LinkedIn"},
+      "10": {"title": "Express: Tvorba výkonných webových aplikací v Node.js", "date": "Zář 2024", "organization": "LinkedIn"},
+      "11": {"title": "Úvod do MongoDB", "date": "Zář 2024", "organization": "LinkedIn"},
+      "12": {"title": "Tvorba moderních projektů v Reactu", "date": "Zář 2024", "organization": "LinkedIn"},
+      "13": {"title": "React: Tvorba a hosting full-stack webu", "date": "Říj 2024", "organization": "LinkedIn"},
+      "14": {"title": "Tvorba webu v Node.js a Express.js", "date": "Říj 2024", "organization": "LinkedIn"},
+      "15": {"title": "Tvorba REST API v Node.js a Express", "date": "Říj 2024", "organization": "LinkedIn"},
+      "16": {"title": "Základní školení TypeScript", "date": "Lis 2024", "organization": "LinkedIn"},
+      "17": {"title": "AI trenér (hodnotitel LLM)", "date": "Čvn 2024 – současnost", "organization": "Outlier", "location": "San Francisco, CA (na dálku)", "description": "Pracoval jsem na prompt engineeringu, analytickém výzkumu, ověřování faktů, hodnocení LLM a japonské lokalizaci.\n・Navrhl a vylepšil přibližně 450 promptů v angličtině a japonštině.\n・Ověřil faktickou přesnost přibližně 900 textů vytvořených AI.\n・Vyhodnotil přibližně 900 odpovědí AI a zlepšil jejich srozumitelnost a lokalizaci.\n・Provedl závěrečnou kontrolu více než 60 úloh členů týmu."},
+      "18": {"title": "Stážista softwarového vývoje", "date": "Čvn 2025 – Čvc 2025", "organization": "Cajon, Inc.", "location": "Tokio, Japonsko (na dálku)", "description": "Pracoval jsem na analýze dat pro náborovou SaaS platformu Salon Jobs.\n・Ve tříčlenném týmu jsem analyzoval chování uživatelů a konverzní poměry.\n・Pomocí SQL jsem identifikoval místa, kde uživatelé opouštěli proces.\n・Navrhl jsem zlepšení uživatelského rozhraní, UX a funkcí založená na datech."},
+      "19": {"title": "Stážista softwarového vývoje", "date": "Čvn 2025 – současnost", "organization": "COMSQUARE Co., Ltd.", "location": "Tokio, Japonsko (na dálku)", "description": "Pracoval jsem na ověřování využitelnosti AI, zajištění kvality a zlepšování UI a UX telefonních SaaS produktů.\n・Pomohl jsem posoudit integraci AI modulu pro detekci obtěžování zákazníků.\n・Více než padesátkrát jsem otestoval funkčnost, přesnost rozhraní a ukládání dat v prohlížeči.\n・Připravil jsem se na vývoj rozhraní v Next.js, TypeScriptu a CSS."},
+      "20": {"title": "Frontendový inženýr – stáž GIP", "date": "Lis 2025 – Pro 2025", "organization": "HENNGE K.K.", "location": "Tokio, Japonsko", "description": "Zúčastnil jsem se globálního programu stáží HENNGE jako frontendový inženýr.\n・V angličtině jsem spolupracoval s deseti mentory a dvěma zahraničními stážisty.\n・Vytvořil jsem frontendovou aplikaci v TypeScriptu a Reactu a pracoval s Terraformem, GitHub Actions a AWS.\n・Poznal jsem týmy napříč společností i její kulturu a produkty."}
+    }
+  },
+  "blog": {"minutesToRead": "Čtení na {{count}} min", "readMore": "Číst dále na DEV", "previous": "Předchozí článek", "next": "Následující článek"},
+  "contact": {
+    "getInTouch": "SPOJME SE", "connect": "Spojit se přes LinkedIn", "linkedinHandle": "@in/ryoichihomma", "email": "Napsat e-mail", "emailAddress": "r.homma.inbox@gmail.com", "location": "Žiji v Britské Kolumbii v Kanadě",
+    "form": {"title": "ODESLAT KONTAKTNÍ FORMULÁŘ", "name": "Jméno*", "email": "E-mailová adresa*", "subject": "Předmět*", "message": "Zpráva*", "submit": "Odeslat zprávu", "submitting": "Odesílání...", "validation": {"name": "Jméno je povinné", "email": "E-mail je povinný", "emailInvalid": "E-mailová adresa není platná", "subject": "Předmět je povinný", "message": "Zpráva je povinná"}, "status": {"emailValid": "E-mailová adresa je platná", "success": "Formulář byl úspěšně odeslán!", "failure": "Formulář se nepodařilo odeslat. Zkuste to prosím znovu"}}
+  },
+  "social": {"linkedin": "LinkedIn", "github": "GitHub", "dev": "DEV", "youtube": "YouTube", "email": "E-mail"},
+  "footer": {"episode": "Epizoda VII", "title": "kód se probouzí", "invitation": "Ozvěte se mi a proberme, jak vám mohu pomoci dosáhnout vašich cílů. Pojďme společně vytvořit něco, co řeší skutečné problémy!", "copyright": "© {{year}} {{name}}.", "farewellPrefix": "Nechť tě", "farewellHighlight": "Kód", "farewellSuffix": "provází."}
+}

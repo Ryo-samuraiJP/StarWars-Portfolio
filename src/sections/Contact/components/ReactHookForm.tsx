@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
 import {
-  contactFormSchema,
+  createContactFormSchema,
   TContactFormSchema,
 } from "../lib/contact-form-schema";
 import Spotlight, {
@@ -13,8 +13,10 @@ import { MdError, MdCheckCircle } from "react-icons/md";
 import ParticlesAnimation from "./ui/particles-animation";
 import { validateEmail } from "../../../api/emailValidatorWithZeroBounceApi";
 import { sendEmailWithEmailjs } from "../../../api/autoReplyWithEmailJsApi";
+import { useTranslation } from "react-i18next";
 
 const ReactHookForm = () => {
+  const { t } = useTranslation();
   // State for email validation status
   const [emailStatus, setEmailStatus] = useState<{
     message: string;
@@ -35,7 +37,7 @@ const ReactHookForm = () => {
   } = useForm<TContactFormSchema>(
     // Use zodResolver to validate form data
     {
-      resolver: zodResolver(contactFormSchema),
+      resolver: zodResolver(createContactFormSchema(t)),
     }
   );
 
@@ -47,13 +49,13 @@ const ReactHookForm = () => {
     const isEmailValid = await validateEmail(data.email);
     if (!isEmailValid) {
       setEmailStatus({
-        message: "Email address is invalid",
+        message: t("contact.form.validation.emailInvalid"),
         color: "text-red-600",
       });
       return;
     } else {
       setEmailStatus({
-        message: "Email address is valid",
+        message: t("contact.form.status.emailValid"),
         color: "text-green-600",
       });
     }
@@ -62,7 +64,7 @@ const ReactHookForm = () => {
     await sendEmailWithEmailjs(data)
       .then(() => {
         setFormStatus({
-          message: "Submitted the form successfully!",
+          message: t("contact.form.status.success"),
           color: "text-green-600",
         });
 
@@ -75,7 +77,7 @@ const ReactHookForm = () => {
       })
       .catch(() => {
         setFormStatus({
-          message: "Failed to submit the form. Please try again",
+          message: t("contact.form.status.failure"),
           color: "text-red-600",
         });
       });
@@ -90,15 +92,16 @@ const ReactHookForm = () => {
         <form
           onSubmit={handleSubmit(onSubmit)}
           className="relative flex flex-col gap-y-6 py-8 pb-11 md:pb-14 lg:pb-20 border rounded-3xl
-          border-[rgba(75,30,133,0.5)] bg-[linear-gradient(150deg,rgba(75,30,133,0.8),rgb(0,0,0))]"
+          border-[var(--color-card-accent-50)] bg-[linear-gradient(150deg,var(--color-card-accent-80),var(--color-page-background))]"
         >
           <div className="flex flex-row gap-x-2 items-center justify-center mt-2 text-base md:text-lg lg:text-xl">
             <ImRocket />
-            <p className="font-thin">SUBMIT CONTACT FORM</p>
+            <p className="font-thin">{t("contact.form.title")}</p>
           </div>
           <input
             type="text"
-            placeholder="Name*"
+            placeholder={t("contact.form.name")}
+            aria-label={t("contact.form.name")}
             {...register("name")}
             className="rounded-lg md:rounded-xl p-2 md:p-2.5 mx-7 md:mx-12 lg:mx-16 bg-transparent border border-slate-500 text-xs md:text-sm lg:text-base"
           />
@@ -111,7 +114,8 @@ const ReactHookForm = () => {
           )}
           <input
             type="email"
-            placeholder="Email Address*"
+            placeholder={t("contact.form.email")}
+            aria-label={t("contact.form.email")}
             {...register("email")}
             className="rounded-lg md:rounded-xl p-2 md:p-2.5 mx-7 md:mx-12 lg:mx-16 bg-transparent border border-slate-500 text-xs md:text-sm lg:text-base"
           />
@@ -141,7 +145,8 @@ const ReactHookForm = () => {
           )}
           <input
             type="subject"
-            placeholder="Subject*"
+            placeholder={t("contact.form.subject")}
+            aria-label={t("contact.form.subject")}
             {...register("subject")}
             className="rounded-lg md:rounded-xl p-2 md:p-2.5 mx-7 md:mx-12 lg:mx-16 bg-transparent border border-slate-500 text-xs md:text-sm lg:text-base"
           />
@@ -153,7 +158,8 @@ const ReactHookForm = () => {
             </div>
           )}
           <textarea
-            placeholder="Message*"
+            placeholder={t("contact.form.message")}
+            aria-label={t("contact.form.message")}
             {...register("message")}
             className="rounded-lg md:rounded-xl p-2 md:p-2.5 pb-20 md:pb-24 mx-7 md:mx-12 lg:mx-16 resize-none bg-transparent border border-slate-500 text-xs md:text-sm lg:text-base"
           />
@@ -170,7 +176,7 @@ const ReactHookForm = () => {
             className="relative z-10 p-2 md:p-2 mx-7 md:mx-12 lg:mx-16 rounded-lg md:rounded-xl border border-slate-500 bg-transparent text-slate-400 
               text-xs md:text-sm lg:text-base hover:bg-slate-500 hover:text-white transition-all duration-300 ease-in-out"
           >
-            Send Message
+            {t(isSubmitting ? "contact.form.submitting" : "contact.form.submit")}
           </button>
           {/* Display form submission status */}
           {formStatus && (

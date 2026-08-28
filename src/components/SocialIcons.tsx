@@ -1,44 +1,51 @@
 import { FaLinkedin, FaGithub, FaYoutube, FaDev } from "react-icons/fa";
 import { IoMdMail } from "react-icons/io";
 import { SocialIconsAnimation } from "./ui/social-icons-animation";
+import { useTranslation } from "react-i18next";
 
 const iconData = [
   {
-    name: "LinkedIn",
+    nameKey: "social.linkedin",
     icon: <FaLinkedin className="size-full" />,
-    hoverColor: "text-[#0A66C2]",
+    hoverColor: "text-[var(--color-brand-linkedin)]",
     href: "https://www.linkedin.com/in/ryoichihomma/",
   },
   {
-    name: "GitHub",
+    nameKey: "social.github",
     icon: <FaGithub className="size-full" />,
-    hoverColor: "text-[#6E5494]",
+    hoverColor: "text-[var(--color-brand-github)]",
     href: "https://github.com/Ryo-samuraiJP",
   },
   {
-    name: "DEV",
+    nameKey: "social.dev",
     icon: <FaDev className="size-full" />,
-    hoverColor: "text-[#0A0A0A]",
+    hoverColor: "text-[var(--color-brand-dev)]",
     href: "https://dev.to/ryoichihomma",
   },
   {
-    name: "YouTube",
+    nameKey: "social.youtube",
     icon: <FaYoutube className="size-full" />,
-    hoverColor: "text-[#FF0000]",
+    hoverColor: "text-[var(--color-brand-youtube)]",
     href: "https://www.youtube.com/@rh.project_gallery",
   },
   {
-    name: "Email",
+    nameKey: "social.email",
     icon: <IoMdMail className="size-full" />,
-    hoverColor: "text-[#00B2FF]",
+    hoverColor: "text-[var(--color-brand-email)]",
     href: "mailto:r.homma.inbox@gmail.com",
   },
 ];
 
 const SocialIcons = () => {
+  const { t } = useTranslation();
+  const localizedIcons = iconData.map(({ nameKey, ...item }) => ({
+    ...item,
+    name: t(nameKey),
+  }));
+
   return (
     <div>
-      <SocialIconsAnimation items={iconData} />
+      <SocialIconsAnimation items={localizedIcons} />
     </div>
   );
 };

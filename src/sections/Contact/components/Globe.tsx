@@ -1,6 +1,8 @@
 import createGlobe, { COBEOptions } from "cobe";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { cn } from "../../../lib/utils";
+import { useTheme } from "../../../theme/ThemeProvider";
+import { getCssNumberTuple } from "../../../theme/colors";
 
 const GLOBE_CONFIG: COBEOptions = {
   width: 800,
@@ -13,9 +15,9 @@ const GLOBE_CONFIG: COBEOptions = {
   diffuse: 0.4,
   mapSamples: 16000,
   mapBrightness: 1.2,
-  baseColor: [1, 1, 1], // white
-  markerColor: [0.5, 1, 5], // blue
-  glowColor: [0.8, 0.8, 0.8], // white
+  baseColor: getCssNumberTuple("--color-globe-base"),
+  markerColor: getCssNumberTuple("--color-globe-marker"),
+  glowColor: getCssNumberTuple("--color-globe-glow"),
   markers: [
     { location: [35.6895, 139.6917], size: 0.07 }, // Tokyo
     { location: [49.2827, -123.1207], size: 0.1 }, // Vancouver
@@ -29,6 +31,17 @@ export function Globe({
   className?: string;
   config?: COBEOptions;
 }) {
+  const { theme } = useTheme();
+  const themedConfig = useMemo(
+    () => ({
+      ...config,
+      dark: theme === "dark" ? 1.2 : 0.25,
+      baseColor: getCssNumberTuple("--color-globe-base"),
+      markerColor: getCssNumberTuple("--color-globe-marker"),
+      glowColor: getCssNumberTuple("--color-globe-glow"),
+    }),
+    [config, theme]
+  );
   // Keep track of phi for animation purposes
   const phiRef = useRef(0);
   let width = 0; // width of the canvas
@@ -57,14 +70,14 @@ export function Globe({
     window.addEventListener("resize", onResize);
     onResize();
     const globe = createGlobe(canvasRef.current!, {
-      ...config,
+      ...themedConfig,
       width: width * 2,
       height: width * 2,
       onRender,
     });
     setTimeout(() => (canvasRef.current!.style.opacity = "1"));
     return () => globe.destroy();
-  });
+  }, [onRender, themedConfig]);
 
   return (
     <div

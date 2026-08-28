@@ -21,15 +21,29 @@ import { Meteors } from "../../../components/ui/meteros";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
 import { TbApi } from "react-icons/tb";
+import { PiCode } from "react-icons/pi";
+import { useTranslation } from "react-i18next";
 
 const ServiceCards = () => {
+  const { t } = useTranslation();
+  const localizedServices = t("services.items", { returnObjects: true }) as Record<
+    string,
+    { title: string; description: string }
+  >;
   const isSmall = useMediaQuery({ query: "(min-width: 640px)" }); // For horizontal animation (used when less than 640px), same as Tailwind sm:prefix
   const isXLarge = useMediaQuery({ query: "(min-width: 1280px)" }); // For scale and vertical animation, same as Tailwind xl:prefix
 
   return (
     <div className="w-full max-w-[72rem] mx-auto px-4 md:px-6">
       <Spotlight className="mx-auto grid gap-6 sm:grid-cols-2 xl:grid-cols-4 items-start lg:max-w-none group">
-        {servicesData.map((service, index) => (
+        {Object.entries(localizedServices).map(([translationKey, copy], index) => {
+          const service = servicesData.find((item) => item.translationKey === translationKey) ?? {
+            id: index + servicesData.length + 1,
+            translationKey,
+            icon: PiCode,
+          };
+
+          return (
           <motion.div
             className="h-full"
             key={service.id}
@@ -53,8 +67,8 @@ const ServiceCards = () => {
           >
             <SpotlightCard>
               <div
-                className="h-full relative border-2 border-[rgba(75,30,133,0.5)] rounded-[inherit] 
-                bg-gradient-to-br from-[rgba(75,30,133,0.8)] to-[rgb(0,0,0)] p-10 pb-8 z-20"
+                className="h-full relative border-2 border-[var(--color-card-accent-50)] rounded-[inherit] 
+                bg-gradient-to-br from-[var(--color-card-accent-80)] to-[var(--color-page-background)] p-10 pb-8 z-20"
               >
                 {/* background blur position */}
                 {/* <div
@@ -124,10 +138,10 @@ const ServiceCards = () => {
                   </div>
                   <div className="grow mb-2">
                     <div className="text-xl lg:text-lg text-slate-100 font-bold my-5 mx-1 sm:-mx-0.5 md:-mx-1.5 lg:-mx-6">
-                      {service.name}
+                      {copy.title}
                     </div>
                     <div className="text-[0.875rem] text-slate-400 -mx-3">
-                      {service.desc}
+                      {copy.description}
                     </div>
                   </div>
                 </div>
@@ -135,7 +149,8 @@ const ServiceCards = () => {
               </div>
             </SpotlightCard>
           </motion.div>
-        ))}
+          );
+        })}
       </Spotlight>
     </div>
   );
