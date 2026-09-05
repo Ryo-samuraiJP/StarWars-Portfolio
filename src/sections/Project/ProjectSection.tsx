@@ -7,7 +7,7 @@ const ProjectSection = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
-    <section id="project">
+    <div>
       <motion.hr
         className="my-24"
         initial={{ width: "0%", marginLeft: "50%" }}
@@ -53,7 +53,7 @@ const ProjectSection = () => {
           {t("section.projects.preparing")}
         </p>
       </motion.div>
-    </section>
+    </div>
   );
 };
 

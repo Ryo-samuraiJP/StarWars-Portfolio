@@ -25,7 +25,7 @@ const QualificationSection = () => {
   }) as LanguageCopy[];
 
   return (
-    <section id="qualifications">
+    <div>
       <motion.hr
         className="my-24"
         initial={{ width: "0%", marginLeft: "50%" }}
@@ -100,7 +100,7 @@ const QualificationSection = () => {
           </div>
         </motion.div>
       </div>
-    </section>
+    </div>
   );
 };
 

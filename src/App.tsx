@@ -1,21 +1,50 @@
 import "./styles/App.css";
 import ShootingStarsBackground from "./components/ShootingStarsBackground";
+import { AnimatePresence, motion } from "framer-motion";
 import { lazy, Suspense, useEffect, useState } from "react";
 import LoadingScreen from "./loadingScreen";
 import { useTranslation } from "react-i18next";
+import darkProfile from "./assets/images/profile-dark.webp";
+import lightProfile from "./assets/images/profile-light.webp";
+import { useTheme } from "./theme/ThemeProvider";
 
-const SiteContent = lazy(() => import("./SiteContent"));
+const loadSiteContent = () => import("./SiteContent");
+const SiteContent = lazy(loadSiteContent);
+
+const CONTENT_WARMUP_DELAY = 7600;
+const INTRO_END_DELAY = 8500;
 
 function App() {
   const { t, i18n } = useTranslation();
-  // Set that the loading screen is initially visible
-  const [isLoading, setIsLoading] = useState(true);
+  const { theme } = useTheme();
+  const [isIntroVisible, setIsIntroVisible] = useState(true);
+  const [isContentMounted, setIsContentMounted] = useState(false);
 
-  // Set that the loading screen is visible before the main content is displayed
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 8500);
-    return () => clearTimeout(timer);
+    // Download and parse the main UI while the inexpensive intro is still shown.
+    void loadSiteContent();
+
+    // Mount it behind the intro so its first layout does not block the reveal.
+    const warmupTimer = window.setTimeout(
+      () => setIsContentMounted(true),
+      CONTENT_WARMUP_DELAY
+    );
+    const introTimer = window.setTimeout(
+      () => setIsIntroVisible(false),
+      INTRO_END_DELAY
+    );
+
+    return () => {
+      window.clearTimeout(warmupTimer);
+      window.clearTimeout(introTimer);
+    };
   }, []);
+
+  useEffect(() => {
+    const profileImage = new Image();
+    profileImage.src = theme === "dark" ? darkProfile : lightProfile;
+    void profileImage.decode().catch(() => undefined);
+  }, [theme]);
 
   useEffect(() => {
     document.title = t("meta.title");
@@ -33,15 +62,30 @@ function App() {
   return (
     <>
       <ShootingStarsBackground />
-      {isLoading ? (
-        <div className="relative z-10">
-          <LoadingScreen />
+      {isContentMounted && (
+        <div
+          className={`site-content-reveal ${
+            isIntroVisible ? "site-content-reveal--waiting" : "site-content-reveal--ready"
+          }`}
+          aria-hidden={isIntroVisible}
+        >
+          <Suspense fallback={null}>
+            <SiteContent />
+          </Suspense>
         </div>
-      ) : (
-        <Suspense fallback={null}>
-          <SiteContent />
-        </Suspense>
       )}
+      <AnimatePresence>
+        {isIntroVisible && (
+          <motion.div
+            key="intro"
+            className="relative z-50"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+          >
+            <LoadingScreen />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

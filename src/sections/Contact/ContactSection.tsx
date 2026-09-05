@@ -8,7 +8,7 @@ const ContactSection = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
-    <section id="contact" className="">
+    <div>
       <motion.hr
         className="my-24"
         initial={{ width: "0%", marginLeft: "50%" }}
@@ -41,7 +41,7 @@ const ContactSection = () => {
       <div className="mx-auto w-full max-w-5xl px-4 md:px-6">
         <ContactWithGlobe />
       </div>
-    </section>
+    </div>
   );
 };
 

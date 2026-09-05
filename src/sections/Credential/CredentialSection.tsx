@@ -10,7 +10,7 @@ const CredentialSection = ({ category }: { category: CredentialCategory }) => {
   const isLaptop = useMediaQuery({ query: "(min-width: 1024px)" });
 
   return (
-    <section id={category}>
+    <div>
       <motion.hr
         className="my-24"
         initial={{ width: "0%", marginLeft: "50%" }}
@@ -46,7 +46,7 @@ const CredentialSection = ({ category }: { category: CredentialCategory }) => {
       >
         <CredentialTimeline category={category} />
       </motion.div>
-    </section>
+    </div>
   );
 };
 

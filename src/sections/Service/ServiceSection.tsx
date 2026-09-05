@@ -8,7 +8,7 @@ const ServiceSection = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
-    <section id="service">
+    <div>
       <motion.hr
         className="my-24"
         initial={{ width: "0%", marginLeft: "50%" }}
@@ -39,7 +39,7 @@ const ServiceSection = () => {
         </p>
       </motion.div>
       <ServiceCards />
-    </section>
+    </div>
   );
 };
 

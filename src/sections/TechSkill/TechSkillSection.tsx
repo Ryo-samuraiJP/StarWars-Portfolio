@@ -9,7 +9,7 @@ const TechSkillSection = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
-    <section id="technical-skill">
+    <div>
       <motion.hr
         className="my-24"
         initial={{ width: "0%", marginLeft: "50%" }}
@@ -53,7 +53,7 @@ const TechSkillSection = () => {
           <SkillsProgress />
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
