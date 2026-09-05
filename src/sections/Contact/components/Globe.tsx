@@ -19,8 +19,7 @@ const GLOBE_CONFIG: COBEOptions = {
   markerColor: getCssNumberTuple("--color-globe-marker"),
   glowColor: getCssNumberTuple("--color-globe-glow"),
   markers: [
-    { location: [35.6895, 139.6917], size: 0.07 }, // Tokyo
-    { location: [49.2827, -123.1207], size: 0.1 }, // Vancouver
+    { location: [49.1951, 16.6068], size: 0.1 }, // Brno
   ],
 };
 
@@ -82,7 +81,7 @@ export function Globe({
   return (
     <div
       className={cn(
-        "absolute aspect-[1/1] w-[18.75rem] sm:w-[17.5rem] md:w-[19rem] lg:w-[23.125rem]",
+        "relative aspect-square w-full max-w-[23.125rem]",
         className
       )}
     >

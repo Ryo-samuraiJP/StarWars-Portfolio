@@ -84,7 +84,7 @@ const NavBar = () => {
         initial={{ opacity: 0, y: -18 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed inset-x-0 top-0 z-40 hidden border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 lg:block ${
+        className={`fixed inset-x-0 top-0 z-40 hidden border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 xl:block ${
           isScrolled
             ? "border-[var(--color-navigation-border)] bg-[var(--color-navigation-background)] shadow-[0_10px_36px_var(--color-navigation-shadow)] backdrop-blur-2xl"
             : "border-transparent bg-transparent shadow-none backdrop-blur-none"
@@ -154,7 +154,7 @@ const NavBar = () => {
         onClick={() => setIsMenuOpen(true)}
         aria-label={t("controls.openMenu")}
         aria-expanded={isMenuOpen}
-        className="fixed right-4 top-4 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--color-navigation-border)] bg-[var(--color-navigation-background)] text-2xl text-slate-100 shadow-[0_12px_40px_var(--color-neon-soft)] backdrop-blur-xl transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 lg:hidden"
+        className="fixed right-4 top-4 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--color-navigation-border)] bg-[var(--color-navigation-background)] text-2xl text-slate-100 shadow-[0_12px_40px_var(--color-neon-soft)] backdrop-blur-xl transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 xl:hidden"
       >
         <IoMdMenu />
       </button>
@@ -166,7 +166,7 @@ const NavBar = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[var(--color-navigation-overlay)] px-6 py-5 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[var(--color-navigation-overlay)] px-6 py-5 backdrop-blur-2xl xl:hidden"
           >
             <div className="flex items-start justify-between">
               <HashLink

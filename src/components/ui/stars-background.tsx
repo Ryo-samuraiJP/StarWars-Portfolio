@@ -78,30 +78,23 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
   );
 
   useEffect(() => {
-    const updateStars = () => {
-      if (canvasRef.current) {
-        const canvas = canvasRef.current;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-        const { width, height } = canvas.getBoundingClientRect();
-        canvas.width = width;
-        canvas.height = height;
-        setStars(generateStars(width, height));
-      }
+    const updateStars = () => {
+      const { width, height } = canvas.getBoundingClientRect();
+      canvas.width = width;
+      canvas.height = height;
+      setStars(generateStars(width, height));
     };
 
     updateStars();
 
     const resizeObserver = new ResizeObserver(updateStars);
-    if (canvasRef.current) {
-      resizeObserver.observe(canvasRef.current);
-    }
+    resizeObserver.observe(canvas);
 
     return () => {
-      if (canvasRef.current) {
-        resizeObserver.unobserve(canvasRef.current);
-      }
+      resizeObserver.disconnect();
     };
   }, [
     starDensity,
@@ -119,7 +112,12 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationFrameId = 0;
+    let lastFrameTime = 0;
+    const frameInterval = 1000 / 30;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     const starPalette = [
       getCssColor("--color-star-primary"),
       getCssColor("--color-star-secondary"),
@@ -147,7 +145,14 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
     secondaryNebula.addColorStop(0, getCssColor("--color-canvas-nebula-secondary"));
     secondaryNebula.addColorStop(1, getCssColor("--color-transparent"));
 
-    const render = () => {
+    const render = (timestamp: number) => {
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
+
+      if (document.hidden || timestamp - lastFrameTime < frameInterval) return;
+      lastFrameTime = timestamp;
+
       ctx.fillStyle = getCssColor("--color-canvas-background");
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = primaryNebula;
@@ -155,6 +160,7 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
       ctx.fillStyle = secondaryNebula;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+      const twinkleTime = timestamp * 0.001;
       stars.forEach((star) => {
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
@@ -164,14 +170,16 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
         if (star.twinkleSpeed !== null) {
           star.opacity =
             0.5 +
-            Math.abs(Math.sin((Date.now() * 0.001) / star.twinkleSpeed) * 0.5);
+            Math.abs(Math.sin(twinkleTime / star.twinkleSpeed) * 0.5);
         }
       });
-
-      animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    if (prefersReducedMotion) {
+      render(frameInterval);
+    } else {
+      animationFrameId = requestAnimationFrame(render);
+    }
 
     return () => {
       cancelAnimationFrame(animationFrameId);

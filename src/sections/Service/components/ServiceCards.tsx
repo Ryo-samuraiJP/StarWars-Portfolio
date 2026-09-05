@@ -1,16 +1,13 @@
 import {
-  SiDiagramsdotnet,
-  SiExpress,
+  SiCsharp,
+  SiDotnet,
   SiJavascript,
-  SiMongodb,
-  SiNodedotjs,
-  SiOracle,
+  SiPostgresql,
   SiPython,
   SiReact,
+  SiSap,
   SiTailwindcss,
   SiTypescript,
-  SiUml,
-  SiVite,
 } from "react-icons/si";
 import Spotlight, {
   SpotlightCard,
@@ -35,7 +32,7 @@ const ServiceCards = () => {
 
   return (
     <div className="w-full max-w-[72rem] mx-auto px-4 md:px-6">
-      <Spotlight className="mx-auto grid gap-6 sm:grid-cols-2 xl:grid-cols-4 items-start lg:max-w-none group">
+      <Spotlight className="group mx-auto grid items-start gap-6 sm:grid-cols-2 xl:grid-cols-3 lg:max-w-none">
         {Object.entries(localizedServices).map(([translationKey, copy], index) => {
           const service = servicesData.find((item) => item.translationKey === translationKey) ?? {
             id: index + servicesData.length + 1,
@@ -93,23 +90,20 @@ const ServiceCards = () => {
                         {(service.id === 1 && (
                           <>
                             <SiTailwindcss className="text-xl relative z-10 ml-20" />
-                            <SiVite className="relative z-10 mt-[4.75rem] ml-8 " />
+                            <SiSap className="relative z-10 mt-[4.75rem] ml-8 " />
                           </>
                         )) ||
                           (service.id === 2 && (
                             <>
-                              <SiNodedotjs className="text-xl relative z-10 ml-4" />
-                              <SiExpress className="text-xl relative z-10 ml-24" />
+                              <SiCsharp className="text-xl relative z-10 ml-4" />
+                              <SiDotnet className="text-xl relative z-10 ml-24" />
                             </>
                           )) ||
                           (service.id === 3 && (
                             <>
-                              <SiMongodb className="text-xl relative z-10 ml-4" />
-                              <SiOracle className="text-xl relative z-10 ml-[5.5rem]" />
+                              <SiPostgresql className="text-xl relative z-10 ml-4" />
+                              <GrMysql className="text-xl relative z-10 ml-[5.5rem]" />
                             </>
-                          )) ||
-                          (service.id === 4 && (
-                            <SiDiagramsdotnet className="text-xl relative z-10 mt-4" />
                           ))}
                       </div>
                       {/* Outermost circle of the solar system */}
@@ -127,10 +121,7 @@ const ServiceCards = () => {
                             </>
                           )) ||
                           (service.id === 3 && (
-                            <GrMysql className="text-xl relative z-10 mt-[6.25rem] ml-8" />
-                          )) ||
-                          (service.id === 4 && (
-                            <SiUml className="text-xl relative z-10 mt-24 ml-28" />
+                            <SiSap className="text-xl relative z-10 mt-[6.25rem] ml-8" />
                           ))}
                       </div>
                       <service.icon className="text-5xl relative z-10" />

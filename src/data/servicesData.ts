@@ -1,4 +1,3 @@
-import { BsDiagram3 } from "react-icons/bs";
 import { BiServer } from "react-icons/bi";
 import { PiCode, PiDatabase } from "react-icons/pi";
 
@@ -15,12 +14,7 @@ export const servicesData = [
   },
   {
     id: 3,
-    translationKey: "database",
+    translationKey: "data",
     icon: PiDatabase,
-  },
-  {
-    id: 4,
-    translationKey: "architecture",
-    icon: BsDiagram3,
   },
 ];

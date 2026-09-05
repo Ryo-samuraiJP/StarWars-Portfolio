@@ -3,16 +3,18 @@ import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
 import { useTranslation } from "react-i18next";
 
+const resumeUrl =
+  "https://drive.google.com/file/d/1ld1O2XCdXeVi2_aMhEuoOBs8A1J6AHBZ/view?usp=drive_link";
+
 const DownloadButton = () => {
   const { t } = useTranslation();
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
     <motion.a
-      href="https://drive.google.com/file/d/1HXfVknJQvDJGQAkP5Gy-HNFt0V75z4yo/view?usp=sharing"
+      href={resumeUrl}
       target="_blank"
       rel="noopener noreferrer"
-      download="Ryoichi_(Rio)_Homma__Resume_2025.pdf"
       aria-label={t("home.downloadResume")}
       className="group relative flex h-[3.125rem] w-[13.125rem] cursor-pointer items-center overflow-hidden rounded-full border border-[var(--color-resume-border)] bg-[var(--color-resume-background)] pl-5 pr-14 text-left font-semibold text-slate-100 shadow-none transition-colors hover:border-[var(--color-navigation-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
       initial={{

@@ -1,12 +1,11 @@
 import Typewriter from "typewriter-effect";
 import DownloadButton from "./components/DownloadButton";
 import ProfileEffect from "./components/ProfileEffect";
-import ScrollDown from "./components/ScrollDown";
 import SocialIcons from "../../components/SocialIcons";
 import NumbersCounter from "./components/NumbersCounter";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
-import { FaCanadianMapleLeaf } from "react-icons/fa";
+import { FaLocationDot } from "react-icons/fa6";
 import { useTranslation } from "react-i18next";
 
 const Home = () => {
@@ -14,7 +13,10 @@ const Home = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
-    <section id="home" className="flex flex-col items-center justify-center">
+    <section
+      id="home"
+      className="flex min-h-screen flex-col items-center justify-center"
+    >
       <div className="flex flex-col sm:flex-row items-center justify-center w-[90%]">
         <div className="flex mt-16 sm:mt-0 md:mt-24 lg:mt-20 justify-center sm:order-2 2xl:mr-5">
           <ProfileEffect />
@@ -42,10 +44,10 @@ const Home = () => {
                 &nbsp;{t("person.displayName")}&nbsp;
               </p>
               <p>{t("home.locationPrefix")}&nbsp;</p>
-              <FaCanadianMapleLeaf className="sm:text-lg md:text-2xl text-red-500" />
+              <FaLocationDot className="text-[var(--color-navigation-accent)] sm:text-lg md:text-2xl" />
             </motion.div>
             <motion.div
-              className="flex flex-row justify-center sm:justify-start -mx-16 sm:-mx-20 md:-mx-0 sm:-ml-7 md:-ml-0
+              className="relative z-20 flex flex-row justify-center overflow-visible whitespace-nowrap sm:justify-start -mx-16 sm:-mx-20 md:-mx-0 sm:-ml-7 md:-ml-0
                 text-2xl sm:text-3xl md:text-[2.5rem] lg:text-[2.75rem] xl:text-[3.5rem] text-white text-shadow-neon star-wars-font"
               initial={{
                 opacity: 0,
@@ -113,10 +115,9 @@ const Home = () => {
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap items-center pt-8 pb-20">
+      <div className="flex w-full items-center justify-center pb-24 pt-12">
         <NumbersCounter />
       </div>
-      <ScrollDown />
     </section>
   );
 };

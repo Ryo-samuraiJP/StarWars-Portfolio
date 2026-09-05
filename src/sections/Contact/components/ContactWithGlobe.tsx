@@ -1,5 +1,4 @@
-import { BsPencilSquare } from "react-icons/bs";
-import { FaCanadianMapleLeaf, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { IoMdMail } from "react-icons/io";
 import { FaLocationDot } from "react-icons/fa6";
 import { Globe } from "./Globe";
@@ -12,9 +11,10 @@ const ContactWithGlobe = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="grid w-full items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(24rem,1.15fr)]">
       {/* Framer motion animation for contact information */}
       <motion.div
+        className="w-full text-left"
         initial={{
           opacity: 0,
           x: -200,
@@ -26,58 +26,74 @@ const ContactWithGlobe = () => {
         transition={{ delay: isMobile ? 0.25 : 0.4, duration: 1.5 }}
         viewport={{ once: true }}
       >
-        <div className="flex flex-row gap-x-2 items-center justify-center md:justify-normal mb-4 mt-10 lg:mt-11 md:ml-11 lg:ml-20 md:text-lg lg:text-xl font-thin">
-          <BsPencilSquare />
-          <p>{t("contact.getInTouch")}</p>
+        <div className="mb-6 text-lg font-semibold tracking-wide text-slate-100 lg:text-xl">
+          {t("contact.getInTouch")}
         </div>
-        <div className="flex flex-col gap-y-4 text-left text-slate-500">
+        <div className="grid gap-3 text-slate-500">
           <div
-            className="flex flex-col relative z-10 lg:ml-2
-            hover:text-slate-300 transition-all duration-300 ease-in-out"
+            className="relative z-10 rounded-2xl border border-[var(--color-card-accent-50)] bg-[var(--color-card-accent-fade)] p-4 transition-colors duration-300 hover:text-slate-300"
           >
             <a
-              href="https://linkedin.com/in/ryoichihomma/"
+              href="https://www.linkedin.com/in/pavel-hurdalek/"
               target="_blank"
               rel="noopener noreferrer"
+              className="grid grid-cols-[auto_1fr] items-center gap-x-3"
             >
-              <div className="flex flex-row gap-x-1 items-center">
-                <FaLinkedin className="text-xl lg:text-2xl" />
-                <span className="sm:text-sm md:text-base">{t("contact.connect")}</span>
-              </div>
-              <span className="text-[.9rem] lg:text-base hover:underline">
+              <FaLinkedin className="row-span-2 text-2xl" aria-hidden="true" />
+              <span className="text-sm font-medium text-slate-100 md:text-base">
+                {t("contact.connect")}
+              </span>
+              <span className="text-sm hover:underline">
                 {t("contact.linkedinHandle")}
               </span>
             </a>
           </div>
           <div
-            className="flex flex-col relative z-10 lg:ml-2
-            hover:text-slate-300 transition-all duration-300 ease-in-out"
+            className="relative z-10 rounded-2xl border border-[var(--color-card-accent-50)] bg-[var(--color-card-accent-fade)] p-4 transition-colors duration-300 hover:text-slate-300"
           >
             <a
-              href="mailto:r.homma.inbox@gmail.com"
+              href="mailto:pajahurdalek@seznam.cz"
               target="_blank"
               rel="noopener noreferrer"
+              className="grid grid-cols-[auto_1fr] items-center gap-x-3"
             >
-              <div className="flex flex-row gap-x-1 items-center">
-                <IoMdMail className="text-xl lg:text-2xl" />
-                <span className="sm:text-sm md:text-base">{t("contact.email")}</span>
-              </div>
-              <span className="text-[.9rem] lg:text-base hover:underline">
+              <IoMdMail className="row-span-2 text-2xl" aria-hidden="true" />
+              <span className="text-sm font-medium text-slate-100 md:text-base">
+                {t("contact.email")}
+              </span>
+              <span className="text-sm hover:underline">
                 {t("contact.emailAddress")}
               </span>
             </a>
           </div>
-          <div className="flex flex-row gap-x-1 z-10 lg:ml-2 group hover:text-slate-300 transition-all duration-300 ease-in-out">
-            <FaLocationDot className="text-xl lg:text-2xl" />
-            <p className="sm:text-sm md:text-[.9rem] lg:text-base">
-              {t("contact.location")}
-            </p>
-            <FaCanadianMapleLeaf className="text-xl lg:text-2xl fill-transparent group-hover:fill-red-500 transition-all duration-300 ease-in-out" />
+          <div className="relative z-10 rounded-2xl border border-[var(--color-card-accent-50)] bg-[var(--color-card-accent-fade)] p-4 transition-colors duration-300 hover:text-slate-300">
+            <a
+              href="https://github.com/huun121"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grid grid-cols-[auto_1fr] items-center gap-x-3"
+            >
+              <FaGithub className="row-span-2 text-2xl" aria-hidden="true" />
+              <span className="text-sm font-medium text-slate-100 md:text-base">
+                {t("contact.github")}
+              </span>
+              <span className="text-sm hover:underline">
+                {t("contact.githubHandle")}
+              </span>
+            </a>
+          </div>
+          <div className="z-10 grid grid-cols-[auto_1fr] items-center gap-x-3 rounded-2xl border border-[var(--color-card-accent-50)] bg-[var(--color-card-accent-fade)] p-4">
+            <FaLocationDot className="row-span-2 text-2xl" aria-hidden="true" />
+            <span className="text-sm font-medium text-slate-100 md:text-base">
+              {t("contact.locationLabel")}
+            </span>
+            <span className="text-sm">{t("contact.location")}</span>
           </div>
         </div>
       </motion.div>
       {/* Framer motion animation for Globe */}
       <motion.div
+        className="flex min-h-[20rem] items-center justify-center overflow-hidden sm:min-h-[22rem] lg:min-h-[28rem]"
         initial={{
           opacity: 0,
           scale: 0,
@@ -89,7 +105,7 @@ const ContactWithGlobe = () => {
         transition={{ duration: 1.5 }}
         viewport={{ once: true }}
       >
-        <Globe className="flex relative sm:-ml-3 md:-ml-10 -mt-5" />
+        <Globe className="relative flex" />
       </motion.div>
     </div>
   );

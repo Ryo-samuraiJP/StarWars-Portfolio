@@ -1,4 +1,4 @@
-import { FaLinkedin, FaGithub, FaYoutube, FaDev } from "react-icons/fa";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { IoMdMail } from "react-icons/io";
 import { SocialIconsAnimation } from "./ui/social-icons-animation";
 import { useTranslation } from "react-i18next";
@@ -8,31 +8,19 @@ const iconData = [
     nameKey: "social.linkedin",
     icon: <FaLinkedin className="size-full" />,
     hoverColor: "text-[var(--color-brand-linkedin)]",
-    href: "https://www.linkedin.com/in/ryoichihomma/",
+    href: "https://www.linkedin.com/in/pavel-hurdalek/",
   },
   {
     nameKey: "social.github",
     icon: <FaGithub className="size-full" />,
     hoverColor: "text-[var(--color-brand-github)]",
-    href: "https://github.com/Ryo-samuraiJP",
-  },
-  {
-    nameKey: "social.dev",
-    icon: <FaDev className="size-full" />,
-    hoverColor: "text-[var(--color-brand-dev)]",
-    href: "https://dev.to/ryoichihomma",
-  },
-  {
-    nameKey: "social.youtube",
-    icon: <FaYoutube className="size-full" />,
-    hoverColor: "text-[var(--color-brand-youtube)]",
-    href: "https://www.youtube.com/@rh.project_gallery",
+    href: "https://github.com/huun121",
   },
   {
     nameKey: "social.email",
     icon: <IoMdMail className="size-full" />,
     hoverColor: "text-[var(--color-brand-email)]",
-    href: "mailto:r.homma.inbox@gmail.com",
+    href: "mailto:pajahurdalek@seznam.cz",
   },
 ];
 

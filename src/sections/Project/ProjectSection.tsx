@@ -1,6 +1,3 @@
-import { genres } from "../../data/projectsData";
-import ProjectCards from "./components/ProjectCards";
-import ProjectTabs from "./components/ProjectTabs";
 import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
 import { useTranslation } from "react-i18next";
@@ -52,10 +49,9 @@ const ProjectSection = () => {
         transition={{ delay: 0.25, duration: 1.5 }}
         viewport={{ once: true }}
       >
-        <ProjectTabs
-          tabs={genres}
-          renderContent={(selectedTab) => <ProjectCards genre={selectedTab} />}
-        />
+        <p className="mx-auto max-w-2xl py-16 text-center text-base font-light sm:text-lg">
+          {t("section.projects.preparing")}
+        </p>
       </motion.div>
     </section>
   );

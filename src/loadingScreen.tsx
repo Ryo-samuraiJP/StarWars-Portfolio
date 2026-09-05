@@ -11,6 +11,7 @@ const LoadingScreen = () => {
         initial={{ opacity: 1 }}
         animate={{ opacity: 0 }}
         transition={{ delay: 2, duration: 1.5 }}
+        style={{ willChange: "opacity" }}
       >
         <p>{t("loading.lineOne")}</p>
         <p className="text-left">{t("loading.lineTwo")}</p>
@@ -19,13 +20,14 @@ const LoadingScreen = () => {
         className="absolute text-center -space-y-3 text-yellow-500 star-wars-font"
         initial={{
           opacity: 0,
-          scale: 50,
+          scale: 14,
         }}
         animate={{
           opacity: 1,
           scale: 0,
         }}
         transition={{ delay: 3, duration: 5.5 }}
+        style={{ willChange: "transform, opacity" }}
       >
         <p>{t("person.firstName")}</p>
         <p>{t("person.lastName")}</p>

@@ -1,4 +1,4 @@
-import { IoLogoGithub, IoLogoYoutube, IoMdOpen } from "react-icons/io";
+import { IoLogoGithub, IoMdOpen } from "react-icons/io";
 import rag_chatbot from "./../assets/images/rag_chatbot.png";
 import portfolio from "./../assets/images/portfolio.png";
 import itone from "./../assets/images/itone.png";
@@ -41,12 +41,12 @@ export const projectsData = [
   {
     id: "rag-chatbot",
     image: rag_chatbot,
-    genres: ["ai-ml"],
+    genres: ["work"],
     links: [
       {
         icon: IoLogoGithub,
         action: "github",
-        url: "https://github.com/Ryo-samuraiJP/RAG-Chatbot-in-AmazonBedrock",
+        url: "https://github.com/huun121",
       },
       {
         icon: SiGoogledrive,
@@ -63,13 +63,12 @@ export const projectsData = [
   {
     id: "star-wars-portfolio",
     image: portfolio,
-    genres: ["web"],
+    genres: ["free-time"],
     links: [
-      { icon: IoMdOpen, action: "live", url: "https://www.ryoichihomma.me/" },
       {
         icon: IoLogoGithub,
         action: "github",
-        url: "https://github.com/Ryo-samuraiJP/StarWars-Portfolio",
+        url: "https://github.com/huun121",
       },
     ],
     tech_used: [
@@ -88,13 +87,13 @@ export const projectsData = [
   {
     id: "itone",
     image: itone,
-    genres: ["web"],
+    genres: ["free-time"],
     links: [
       { icon: IoMdOpen, action: "live", url: "https://itone.vercel.app/" },
       {
         icon: IoLogoGithub,
         action: "github",
-        url: "https://github.com/Ryo-samuraiJP/iTone",
+        url: "https://github.com/huun121",
       },
     ],
     tech_used: [
@@ -108,7 +107,7 @@ export const projectsData = [
   {
     id: "ai-visual-doppelganger",
     image: ai_visual_doppelganger,
-    genres: ["web", "ai-ml"],
+    genres: ["work"],
     links: [
       {
         icon: IoMdOpen,
@@ -118,12 +117,7 @@ export const projectsData = [
       {
         icon: IoLogoGithub,
         action: "github",
-        url: "https://github.com/Ryo-samuraiJP/AI-Visual-Doppelganger",
-      },
-      {
-        icon: IoLogoYoutube,
-        action: "demo",
-        url: "https://www.youtube.com/watch?v=VT6eddrVVOA&feature=youtu.be",
+        url: "https://github.com/huun121",
       },
     ],
     tech_used: [
@@ -139,17 +133,12 @@ export const projectsData = [
   {
     id: "platemate",
     image: platemate,
-    genres: ["mobile"],
+    genres: ["school"],
     links: [
       {
         icon: IoLogoGithub,
         action: "github",
-        url: "https://github.com/Ryo-samuraiJP/PlateMate",
-      },
-      {
-        icon: IoLogoYoutube,
-        action: "demo",
-        url: "https://www.youtube.com/watch?v=N_yUfrnbgWI&feature=youtu.be",
+        url: "https://github.com/huun121",
       },
     ],
     tech_used: [
@@ -161,12 +150,12 @@ export const projectsData = [
   {
     id: "platemate-architecture",
     image: platemate_architecture,
-    genres: ["other"],
+    genres: ["school"],
     links: [
       {
         icon: IoLogoGithub,
         action: "github",
-        url: "https://github.com/Ryo-samuraiJP/PlateMate?tab=readme-ov-file#architectural-model",
+        url: "https://github.com/huun121",
       },
       {
         icon: SiPrezi,
@@ -182,12 +171,12 @@ export const projectsData = [
   {
     id: "campus-network-simulator",
     image: campus_network_simulator,
-    genres: ["other"],
+    genres: ["school"],
     links: [
       {
         icon: IoLogoGithub,
         action: "github",
-        url: "https://github.com/Ryo-samuraiJP/Campus-Network-Simulator",
+        url: "https://github.com/huun121",
       },
       {
         icon: SiGoogledrive,
@@ -204,7 +193,7 @@ export const projectsData = [
   },
 ];
 
-export const genres = ["all", "ai-ml", "web", "mobile", "other"];
+export const genres = ["all", "school", "work", "free-time"];
 
 // Function to filter projects based on genre
 export const filterProjects = (genre: string) => {

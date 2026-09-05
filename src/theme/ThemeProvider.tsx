@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
+import darkThemeFavicon from "../assets/images/favicon-dark-theme.ico";
+import lightThemeFavicon from "../assets/images/favicon-light-theme.ico";
 
 export type Theme = "light" | "dark";
 
@@ -24,6 +26,11 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem(THEME_STORAGE_KEY, theme);
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel~="icon"]');
+    if (favicon) {
+      favicon.href = theme === "dark" ? darkThemeFavicon : lightThemeFavicon;
+      favicon.type = "image/x-icon";
+    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {

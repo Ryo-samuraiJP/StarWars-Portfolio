@@ -1,5 +1,4 @@
 import { useMediaQuery } from "react-responsive";
-import ReactHookForm from "./components/ReactHookForm";
 import { motion } from "framer-motion";
 import ContactWithGlobe from "./components/ContactWithGlobe";
 import { useTranslation } from "react-i18next";
@@ -39,26 +38,8 @@ const ContactSection = () => {
           {t("section.contact.subtitle")}
         </p>
       </motion.div>
-      <div className="grid grid-rows sm:grid-cols-2 lg:space-x-10 sm:w-[97%] md:w-[95%] lg:w-[90%]">
-        {/* Framer motion animation for ReactHookForm */}
-        <motion.div
-          className="sm:order-2"
-          initial={{
-            opacity: 0,
-            x: 200,
-          }}
-          whileInView={{
-            opacity: 1,
-            x: 0,
-          }}
-          transition={{ delay: isMobile ? 0.25 : 0.4, duration: 1.5 }}
-          viewport={{ once: true }}
-        >
-          <ReactHookForm />
-        </motion.div>
-        <div className="flex justify-center">
-          <ContactWithGlobe />
-        </div>
+      <div className="mx-auto w-full max-w-5xl px-4 md:px-6">
+        <ContactWithGlobe />
       </div>
     </section>
   );

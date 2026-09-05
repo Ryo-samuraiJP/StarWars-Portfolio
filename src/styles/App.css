@@ -4,18 +4,57 @@
 
 /* Star Wars font */
 @font-face {
+  font-family: "StarWarsCzech";
+  src: url("/src/assets/fonts/StarWarsCzech.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
   font-family: "StarJedi";
   src: url("/src/assets/fonts/Starjhol.ttf") format("truetype");
+  font-display: swap;
 }
 
 .star-wars-font {
-  font-family: "StarJedi", sans-serif;
+  font-family: "StarWarsCzech", sans-serif;
+  color: var(--color-accent-yellow);
+  text-transform: uppercase;
   text-shadow: 0 1px 2px var(--color-heading-shadow);
-  -webkit-text-stroke: 0.3px var(--color-heading-outline);
   paint-order: stroke fill;
 }
 
-#credential-timeline .credential-timeline-dot .vertical-timeline-element-icon {
+:is(#project,
+  #technical-skill,
+  #service,
+  #education,
+  #experience,
+  #qualifications,
+  #contact) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@supports (-webkit-text-stroke: 1px currentColor) {
+  .star-wars-font {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke-color: var(--color-accent-yellow);
+    -webkit-text-stroke-width: clamp(1px, 0.04em, 2px);
+  }
+}
+
+:is(#education-timeline, #experience-timeline) .credential-timeline-dot .vertical-timeline-element-icon {
   top: 13px;
   left: 10px;
   width: 20px !important;
@@ -29,7 +68,7 @@
 }
 
 @media only screen and (min-width: 1170px) {
-  #credential-timeline .credential-timeline-dot .vertical-timeline-element-icon {
+  :is(#education-timeline, #experience-timeline) .credential-timeline-dot .vertical-timeline-element-icon {
     top: 21px;
     left: 50%;
     margin: 0 0 0 -10px;

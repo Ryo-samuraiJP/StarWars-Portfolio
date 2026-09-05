@@ -111,8 +111,6 @@
 
   --color-brand-linkedin: #0a66c2;
   --color-brand-github: #6e5494;
-  --color-brand-dev: #0a0a0a;
-  --color-brand-youtube: #ff0000;
   --color-brand-email: #00b2ff;
   --color-brand-react: #61dafb;
   --color-brand-typescript: #3178c6;
@@ -130,6 +128,14 @@
   --color-brand-github-skill: #8730a5;
   --color-brand-github-actions: #2088ff;
   --color-brand-terraform: #844fba;
+  --color-brand-csharp: #9b4f96;
+  --color-brand-dotnet: #512bd4;
+  --color-brand-sap: #0faaff;
+  --color-brand-api: #38bdf8;
+  --color-brand-sql-server: #cc2927;
+  --color-brand-postgresql: #4169e1;
+  --color-brand-mysql: #4479a1;
+  --color-brand-sharepoint: #038387;
 }
 
 [data-theme="light"] {
@@ -146,7 +152,7 @@
   --color-neon: #1565c0;
   --color-neon-soft: rgba(21, 101, 192, 0.24);
   --color-loading: var(--color-accent-yellow);
-  --color-accent-yellow: #facc15;
+  --color-accent-yellow: #946200;
   --color-blue-400: #2878c7;
   --color-blue-800: #174f88;
   --color-sky-50: #eef8ff;

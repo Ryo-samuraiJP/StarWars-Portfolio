@@ -68,6 +68,9 @@ const ProjectCards = ({ genre }: ProjectCardsProps) => {
                 src={project.image}
                 alt={t("projects.imageAlt", { project: t(`projects.items.${project.id}.title`) })}
                 className="object-cover"
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
                 onLoad={() => setIsLoaded(true)} // Set the state to true when the image is loaded to show the image
               />
             </motion.div>

@@ -1,8 +1,7 @@
 import { cn } from "../../lib/utils";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 
 interface ShootingStar {
-  id: number;
   x: number;
   y: number;
   angle: number;
@@ -25,17 +24,18 @@ interface ShootingStarsProps {
 
 const getRandomStartPoint = () => {
   const side = Math.floor(Math.random() * 4);
-  const offset = Math.random() * window.innerWidth;
+  const horizontalOffset = Math.random() * window.innerWidth;
+  const verticalOffset = Math.random() * window.innerHeight;
 
   switch (side) {
     case 0:
-      return { x: offset, y: 0, angle: 45 };
+      return { x: horizontalOffset, y: 0, angle: 45 };
     case 1:
-      return { x: window.innerWidth, y: offset, angle: 135 };
+      return { x: window.innerWidth, y: verticalOffset, angle: 135 };
     case 2:
-      return { x: offset, y: window.innerHeight, angle: 225 };
+      return { x: horizontalOffset, y: window.innerHeight, angle: 225 };
     case 3:
-      return { x: 0, y: offset, angle: 315 };
+      return { x: 0, y: verticalOffset, angle: 315 };
     default:
       return { x: 0, y: 0, angle: 45 };
   }
@@ -51,14 +51,38 @@ export const ShootingStars: React.FC<ShootingStarsProps> = ({
   starHeight = 1,
   className,
 }) => {
-  const [star, setStar] = useState<ShootingStar | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const starRef = useRef<SVGRectElement>(null);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    let star: ShootingStar | null = null;
+    let animationFrameId = 0;
+    let creationTimerId = 0;
+    let lastFrameTime = performance.now();
+
+    const updateStarElement = () => {
+      if (!star || !starRef.current) return;
+      const element = starRef.current;
+      const width = starWidth * star.scale;
+
+      element.setAttribute("x", String(star.x));
+      element.setAttribute("y", String(star.y));
+      element.setAttribute("width", String(width));
+      element.setAttribute(
+        "transform",
+        `rotate(${star.angle}, ${star.x + width / 2}, ${star.y + starHeight / 2})`
+      );
+      element.setAttribute("opacity", "1");
+    };
+
     const createStar = () => {
       const { x, y, angle } = getRandomStartPoint();
-      const newStar: ShootingStar = {
-        id: Date.now(),
+      star = {
         x,
         y,
         angle,
@@ -66,71 +90,66 @@ export const ShootingStars: React.FC<ShootingStarsProps> = ({
         speed: Math.random() * (maxSpeed - minSpeed) + minSpeed,
         distance: 0,
       };
-      setStar(newStar);
+      lastFrameTime = performance.now();
+      updateStarElement();
 
       const randomDelay = Math.random() * (maxDelay - minDelay) + minDelay;
-      setTimeout(createStar, randomDelay);
+      creationTimerId = window.setTimeout(createStar, randomDelay);
+    };
+
+    const animate = (currentTime: number) => {
+      if (star && !document.hidden) {
+        const frameScale = Math.min(
+          (currentTime - lastFrameTime) / (1000 / 60),
+          3
+        );
+        const step = star.speed * frameScale;
+        star.x += step * Math.cos((star.angle * Math.PI) / 180);
+        star.y += step * Math.sin((star.angle * Math.PI) / 180);
+        star.distance += step;
+        star.scale = 1 + star.distance / 100;
+        lastFrameTime = currentTime;
+
+        const isOutsideViewport =
+          star.x < -20 ||
+          star.x > window.innerWidth + 20 ||
+          star.y < -20 ||
+          star.y > window.innerHeight + 20;
+
+        if (isOutsideViewport) {
+          star = null;
+          starRef.current?.setAttribute("opacity", "0");
+        } else {
+          updateStarElement();
+        }
+      }
+
+      animationFrameId = requestAnimationFrame(animate);
     };
 
     createStar();
+    animationFrameId = requestAnimationFrame(animate);
 
-    return () => {};
-  }, [minSpeed, maxSpeed, minDelay, maxDelay]);
-
-  useEffect(() => {
-    const moveStar = () => {
-      if (star) {
-        setStar((prevStar) => {
-          if (!prevStar) return null;
-          const newX =
-            prevStar.x +
-            prevStar.speed * Math.cos((prevStar.angle * Math.PI) / 180);
-          const newY =
-            prevStar.y +
-            prevStar.speed * Math.sin((prevStar.angle * Math.PI) / 180);
-          const newDistance = prevStar.distance + prevStar.speed;
-          const newScale = 1 + newDistance / 100;
-          if (
-            newX < -20 ||
-            newX > window.innerWidth + 20 ||
-            newY < -20 ||
-            newY > window.innerHeight + 20
-          ) {
-            return null;
-          }
-          return {
-            ...prevStar,
-            x: newX,
-            y: newY,
-            distance: newDistance,
-            scale: newScale,
-          };
-        });
-      }
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      window.clearTimeout(creationTimerId);
     };
-
-    const animationFrame = requestAnimationFrame(moveStar);
-    return () => cancelAnimationFrame(animationFrame);
-  }, [star]);
+  }, [maxDelay, maxSpeed, minDelay, minSpeed, starHeight, starWidth]);
 
   return (
     <svg
       ref={svgRef}
       className={cn("w-full h-full absolute inset-0", className)}
     >
-      {star && (
-        <rect
-          key={star.id}
-          x={star.x}
-          y={star.y}
-          width={starWidth * star.scale}
-          height={starHeight}
-          fill="url(#gradient)"
-          transform={`rotate(${star.angle}, ${
-            star.x + (starWidth * star.scale) / 2
-          }, ${star.y + starHeight / 2})`}
-        />
-      )}
+      <rect
+        ref={starRef}
+        x="0"
+        y="0"
+        width={starWidth}
+        height={starHeight}
+        fill="url(#gradient)"
+        opacity="0"
+      />
       <defs>
         <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" style={{ stopColor: trailColor, stopOpacity: 0 }} />

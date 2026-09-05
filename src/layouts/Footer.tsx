@@ -1,5 +1,6 @@
 import { useMediaQuery } from "react-responsive";
 import SocialIcons from "../components/SocialIcons";
+import { openCookieSettings } from "../lib/cookieConsentSettings";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
@@ -8,36 +9,10 @@ const Footer = () => {
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
 
   return (
-    <footer>
-      <motion.hr
-        className="my-24"
-        initial={{ width: "0%", marginLeft: "50%" }}
-        whileInView={{ width: "100%", marginLeft: "0%" }}
-        transition={{ duration: isMobile ? 2 : 1.5 }}
-        viewport={{ once: true }}
-      />
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: -100,
-        }}
-        whileInView={{
-          opacity: 1,
-          y: 0,
-        }}
-        transition={{ duration: 1.5 }}
-        viewport={{ once: true }}
-      >
-        <p className="sm:text-xl my-2 font-bold font-serif text-yellow-500">
-          {t("footer.episode")}
-        </p>
-        <h1 className="text-yellow-500 star-wars-font text-[1.75rem] sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-          {t("footer.title")}
-        </h1>
-        <p className="mt-4 sm:mx-10 md:mx-16 lg:mx-48 xl:mx-80 text-yellow-500 text-xs sm:text-base">
-          {t("footer.invitation")}
-        </p>
-      </motion.div>
+    <footer className="px-4 pb-8 pt-12">
+      <p className="mx-auto max-w-2xl text-xs text-yellow-500 sm:text-base">
+        {t("footer.invitation")}
+      </p>
       <motion.div
         className="flex justify-center py-14"
         initial={{
@@ -73,6 +48,20 @@ const Footer = () => {
           <p>{t("footer.farewellSuffix")}</p>
         </div>
       </motion.div>
+      <div className="mx-auto mt-8 max-w-4xl border-t border-[var(--color-navigation-border)] pt-6 text-center text-xs leading-relaxed opacity-75 sm:text-sm">
+        <p className="font-semibold">{t("footer.businessName")}</p>
+        <p>{t("footer.registeredOffice")}</p>
+        <p>
+          {t("footer.companyId")} · {t("footer.tradeRegister")}
+        </p>
+        <button
+          type="button"
+          className="mt-3 cursor-pointer underline decoration-[var(--color-navigation-accent)] underline-offset-4 transition-opacity hover:opacity-70"
+          onClick={openCookieSettings}
+        >
+          {t("cookies.settings")}
+        </button>
+      </div>
     </footer>
   );
 };

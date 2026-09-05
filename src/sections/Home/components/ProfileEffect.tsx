@@ -1,55 +1,22 @@
 import { useMediaQuery } from "react-responsive";
 import { AnimatePresence, motion } from "framer-motion";
-import Saturn from "./../../../assets/images/Saturn.png";
-import profile from "./../../../assets/images/profile.jpeg";
+import darkProfile from "./../../../assets/images/profile-dark.webp";
+import lightProfile from "./../../../assets/images/profile-light.webp";
 import { useTranslation } from "react-i18next";
 import { Theme, useTheme } from "../../../theme/ThemeProvider";
 
-// Replace the light entry when the dedicated light-side portrait is available.
 const profileImages: Record<Theme, string> = {
-  dark: profile,
-  light: profile,
+  dark: darkProfile,
+  light: lightProfile,
 };
 
 const ProfileEffect = () => {
   const { t } = useTranslation();
   const { theme } = useTheme();
   const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
-  const isTablet = useMediaQuery({
-    query: "(min-width: 768px) and (max-width: 1023px)",
-  });
-  const isLaptop = useMediaQuery({
-    query: "(min-width: 1024px) and (max-width: 1440px)",
-  });
-  const isDesktop = useMediaQuery({ query: "(min-width: 1441px)" });
 
   return (
-    <>
-      <motion.img
-        src={Saturn}
-        alt={t("home.saturnImageAlt")}
-        className="absolute -z-10 w-[80%] sm:w-[55%] md:w-[45%] lg:w-[40%] 2xl:w-[35%]
-            top-20 sm:top-24 md:top-28 lg:top-12 xl:top-5 2xl:top-7 
-            right-40 sm:right-14 md:right-[5.5rem] lg:right-44 xl:right-[10.5rem] 2xl:right-[23rem]"
-        initial={{
-          opacity: 0,
-          scale: 0,
-          y: isMobile ? 100 : isDesktop ? 250 : 200,
-          x: isMobile || isTablet ? 100 : isLaptop ? 150 : 300,
-        }}
-        whileInView={{
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          x: 0,
-        }}
-        transition={{
-          delay: 0.5,
-          duration: isLaptop ? 2.5 : 2,
-        }}
-        viewport={{ once: true }}
-      />
-      <motion.div
+    <motion.div
         role="img"
         aria-label={t("home.profileImageAlt")}
         className="relative overflow-hidden shadow-[inset_0_0_0_9px_var(--color-profile-inset)]
@@ -78,8 +45,7 @@ const ProfileEffect = () => {
             transition={{ duration: 0.65, ease: "easeInOut" }}
           />
         </AnimatePresence>
-      </motion.div>
-    </>
+    </motion.div>
   );
 };
 

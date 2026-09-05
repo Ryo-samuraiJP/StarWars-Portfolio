@@ -118,7 +118,7 @@ function IconContainer({
               initial={{ opacity: 0, y: 2, x: "-50%" }}
               animate={{ opacity: 1, y: 0, x: "-50%" }}
               exit={{ opacity: 0, y: 2, x: "-50%" }}
-              className="absolute bottom-[-1.75rem] left-1/2 w-fit -translate-x-1/2 rounded-md border border-[var(--color-tooltip-border)] bg-[var(--color-tooltip-background)] px-2 py-0.5 text-xs font-medium text-[var(--color-tooltip-text)]"
+              className="absolute bottom-[-1.75rem] left-1/2 w-fit -translate-x-1/2 whitespace-nowrap rounded-md border border-[var(--color-tooltip-border)] bg-[var(--color-tooltip-background)] px-2 py-0.5 text-xs font-medium text-[var(--color-tooltip-text)]"
             >
               {name}
             </motion.div>
