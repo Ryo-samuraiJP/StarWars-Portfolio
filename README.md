@@ -1,75 +1,87 @@
-# StarWars Portfolio
-It is a modern animated web portfolio themed-on Star Wars that showcases my skills, projects, work experience, tech blogs, educational background, and certifications. 
+# Pavel Hurdalek — Star Wars Portfolio
 
-## Table of Contents
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Installation](#installation)
-- [Usage](#usage)
-- [License](#license)
+A bilingual personal portfolio inspired by the visual language of Star Wars. It presents Pavel Hurdalek's software expertise, technology stack, education, professional experience, qualifications, projects, and contact details.
 
+## Features
 
-## Features 
-- **Contact Form**: A robust contact form using React Hook Form and Zod for data validation.
-- **Real-time Email Validation**: A real-time email address validation by fetching ZeroBounce API to visualize the status of the validation result and form submission, enhancing user experience and reliability.
-- **Auto-reply System**: An auto-reply system using EmailJS REST API to ensure seamless communication.
-- **Secured API Keys**: The API keys are stored in the Dotenv file to minimize the risk of exposing sensitive data to the client side, ensuring security. 
-- **Tech Blog Showcase**: Integration with DEV Community API to display the latest blog posts, including likes (heart), comments, estimated reading time, and links.
-- **Project Showcase**: Detailed information about various projects, including live links, demo videos, docs on GitHub repos, technologies used, etc.
-- **Credential Showcase**: A timeline of professional and educational backgrounds with detailed descriptions, skills, and links to certifications.
-- **Skill Showcase**: Modern user-friendly interface to showcase skills I'm familiar with and primary technologies I'm proficient in the most, including their percentages.
-- **Full Responsive Design**: The website is fully responsive and works on mobile, tablet, laptop, and desktop devices.
-- **Modern Animation**: The website is animated by Framer Motion, including revealing animations, loading screen like Star Wars opening scene, and scrolling slideshow using Swiper.
+- Czech and English localization
+- Dark and light themes with matching imagery and colors
+- Star Wars-inspired opening sequence and animated space background
+- Responsive navigation for desktop and mobile
+- Expertise cards and an interactive technology cloud
+- Education and work-experience timelines
+- Certifications, languages, social links, and contact information
+- Optional Google Analytics 4 integration with cookie consent
+- Deferred rendering of resource-intensive sections for a smoother initial load
+- Respect for the operating system's reduced-motion preference
 
-**PS**: Framer Motion was recently renamed to [**Motion**](https://motion.dev/blog/framer-motion-is-now-independent-introducing-motion) in November 2024. 
+The Projects section is currently presented as an upcoming chapter; its localized data and supporting components are kept in the codebase for future publication.
 
-## Technologies Used
+## Technology stack
 
-- **Main**: 
-  
-![React](https://img.shields.io/badge/React-20232a.svg?style=for-the-badge&logo=react&logoColor=61DAFB&logoSize=auto)
-![Vite](https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E&logoSize=auto)
-![TypeScript](https://img.shields.io/badge/TypeScript-%20?style=for-the-badge&logo=TypeScript&logoColor=FFF&color=3178C6)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white&logoSize=auto)
-![Framer Motion](https://custom-icon-badges.demolab.com/badge/Framer%20Motion-fff?style=for-the-badge&logo=framermotion&logoSize=auto)
-
-- **APIs**: [DEV](https://dev.to/) | [ZeroBounce](https://www.zerobounce.net/?campaignid=1070376639&groupid=51898694789&adid=357518452232&gad_source=1&gclid=CjwKCAiAgoq7BhBxEiwAVcW0LMdzKjcZ8BMVprGFfN1mfI5fHrDwWLAH0lVsd5-JWTMw6h_i8Yf6eBoCxIsQAvD_BwE) | [EmailJS](https://www.emailjs.com/)
-- **Other Tools and Open Source Libraries**: [axios](https://github.com/axios/axios) | [dotenv](https://github.com/motdotla/dotenv) | [swiper](https://github.com/nolimits4web/swiper) | [react hook form](https://github.com/react-hook-form/react-hook-form) | [zod](https://github.com/colinhacks/zod) | [typewriterjs](https://github.com/tameemsafi/typewriterjs) | [react-icon-cloud](https://github.com/teaguestockwell/react-icon-cloud) | [react-vertical-timeline](https://github.com/stephane-monnot/react-vertical-timeline) | [cobe](https://github.com/shuding/cobe) | [magicui](https://github.com/magicuidesign/magicui) | [animata](https://github.com/codse/animata) | [react-icons](https://github.com/react-icons/react-icons)
-
-## Installation
-- Prerequisites: Git is installed on your local machine.
-
-1. Clone the repo: 
-```
-git clone https://github.com/your_username/StarWars-Portfolio.git
-```
-
-2. Install dependencies:
-```
-cd root_of_your_folder
-npm install
-```
-
-### Key Dependencies 
-- React
+- React 18 and TypeScript
 - Vite
 - Tailwind CSS
-- Framer Motion ([Motion](https://motion.dev/))
-- Swiper
-- Axios
-- Dotenv
+- Framer Motion
+- i18next and react-i18next
+- React Router
+- react-icon-cloud
+- react-vertical-timeline-component
+- COBE
+- React Icons
 
-## Usage
+## Getting started
 
-1. Run the project:
-```
+Requirements: a current Node.js LTS release and npm.
+
+```bash
+git clone https://github.com/huun121/StarWars-PersonalWebsite.git
+cd StarWars-PersonalWebsite
+npm install
 npm run dev
 ```
 
-2. Open your browser and navigate to:
-```
-http://localhost:5173/
+Vite will print the local development URL, usually `http://localhost:5173`.
+
+### Optional analytics configuration
+
+The site works without analytics. To enable Google Analytics 4, create a local `.env` file based on `.env.example` and provide your measurement ID:
+
+```env
+VITE_GA_MEASUREMENT_ID=G-XXXXXXXXXX
 ```
 
-## License
-This project is licensed under the MIT License. See the [LICENSE](https://github.com/Ryo-samuraiJP/StarWars-Portfolio?tab=MIT-1-ov-file) file for details.
+Analytics is loaded only after the visitor grants consent.
+
+## Available scripts
+
+| Command           | Purpose                                  |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Start the development server             |
+| `npm run build`   | Type-check and create a production build |
+| `npm run preview` | Preview the production build locally     |
+| `npm run lint`    | Run ESLint                               |
+
+## Project structure
+
+```text
+src/
+├── assets/       Images, fonts, and documents
+├── components/   Shared interface components
+├── data/         Portfolio content and supporting data
+├── i18n/         Czech and English translations
+├── layouts/      Navigation and footer
+├── sections/     Individual portfolio chapters
+├── styles/       Global and theme styles
+└── theme/        Theme state and color helpers
+```
+
+## Attribution and license
+
+This project is based on the original [StarWars Portfolio](https://github.com/Ryo-samuraiJP/StarWars-Portfolio) by Ryoichi (Rio) Homma and has since been substantially customized for Pavel Hurdalek.
+
+The project is distributed under the MIT License. The original copyright notice is retained in [LICENSE.md](./LICENSE.md).
+
+## Credit
+
+Based on the original work by Ryo-samuraiJP. Used as the foundation for this website.
