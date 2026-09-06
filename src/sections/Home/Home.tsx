@@ -21,15 +21,19 @@ const Home = () => {
         <div className="flex-1 p-4 mt-16">
           <div className="space-y-3 sm:space-y-4 sm:mr-9 md:-mr-36 lg:-mr-28 xl:-mr-36">
             <div
-              className="flex font-medium font-serif -mx-5 sm:-mx-14 md:-mx-0 -mt-14 sm:-mt-5 lg:mt-0 -mb-3 md:mb-0
+              className="flex flex-col sm:flex-row font-medium font-serif -mx-5 sm:-mx-14 md:-mx-0 -mt-14 sm:-mt-5 lg:mt-0 -mb-3 md:mb-0
                 text-lg sm:text-2xl md:text-3xl justify-center sm:justify-start text-gray-200 items-center"
             >
-              <p className="sm:ml-7 md:ml-0">{t("home.greeting")}</p>
-              <p className="text-shadow-neon font-bold text-white">
-                &nbsp;{t("person.displayName")}&nbsp;
-              </p>
-              <p>{t("home.locationPrefix")}&nbsp;</p>
-              <FaLocationDot className="text-[var(--color-navigation-accent)] sm:text-lg md:text-2xl" />
+              <div className="flex whitespace-nowrap sm:ml-7 md:ml-0">
+                <span>{t("home.greeting")}&nbsp;</span>
+                <span className="text-shadow-neon font-bold text-white">
+                  {t("person.displayName")}
+                </span>
+              </div>
+              <div className="flex items-center whitespace-nowrap sm:ml-2">
+                <span>{t("home.locationPrefix")}&nbsp;</span>
+                <FaLocationDot className="shrink-0 text-[var(--color-navigation-accent)] sm:text-lg md:text-2xl" />
+              </div>
             </div>
             <div
               className="relative z-20 flex flex-row justify-center overflow-visible whitespace-nowrap sm:justify-start -mx-16 sm:-mx-20 md:-mx-0 sm:-ml-7 md:-ml-0
