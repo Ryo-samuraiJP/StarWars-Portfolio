@@ -114,6 +114,8 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
 
     let animationFrameId = 0;
     let lastFrameTime = 0;
+    let isScrolling = false;
+    let scrollTimer = 0;
     const frameInterval = 1000 / 30;
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -145,12 +147,25 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
     secondaryNebula.addColorStop(0, getCssColor("--color-canvas-nebula-secondary"));
     secondaryNebula.addColorStop(1, getCssColor("--color-transparent"));
 
+    const onScroll = () => {
+      isScrolling = true;
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        isScrolling = false;
+      }, 120);
+    };
+
     const render = (timestamp: number) => {
       if (!prefersReducedMotion) {
         animationFrameId = requestAnimationFrame(render);
       }
 
-      if (document.hidden || timestamp - lastFrameTime < frameInterval) return;
+      if (
+        document.hidden ||
+        isScrolling ||
+        timestamp - lastFrameTime < frameInterval
+      )
+        return;
       lastFrameTime = timestamp;
 
       ctx.fillStyle = getCssColor("--color-canvas-background");
@@ -178,11 +193,14 @@ export const StarsBackground: React.FC<StarBackgroundProps> = ({
     if (prefersReducedMotion) {
       render(frameInterval);
     } else {
+      window.addEventListener("scroll", onScroll, { passive: true });
       animationFrameId = requestAnimationFrame(render);
     }
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      window.clearTimeout(scrollTimer);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [stars, theme]);
 

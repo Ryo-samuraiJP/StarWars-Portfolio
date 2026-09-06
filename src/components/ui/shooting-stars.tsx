@@ -63,7 +63,18 @@ export const ShootingStars: React.FC<ShootingStarsProps> = ({
     let star: ShootingStar | null = null;
     let animationFrameId = 0;
     let creationTimerId = 0;
+    let scrollTimerId = 0;
+    let isScrolling = false;
     let lastFrameTime = performance.now();
+
+    const onScroll = () => {
+      isScrolling = true;
+      window.clearTimeout(scrollTimerId);
+      scrollTimerId = window.setTimeout(() => {
+        isScrolling = false;
+        lastFrameTime = performance.now();
+      }, 120);
+    };
 
     const updateStarElement = () => {
       if (!star || !starRef.current) return;
@@ -98,7 +109,7 @@ export const ShootingStars: React.FC<ShootingStarsProps> = ({
     };
 
     const animate = (currentTime: number) => {
-      if (star && !document.hidden) {
+      if (star && !document.hidden && !isScrolling) {
         const frameScale = Math.min(
           (currentTime - lastFrameTime) / (1000 / 60),
           3
@@ -128,11 +139,14 @@ export const ShootingStars: React.FC<ShootingStarsProps> = ({
     };
 
     createStar();
+    window.addEventListener("scroll", onScroll, { passive: true });
     animationFrameId = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.clearTimeout(creationTimerId);
+      window.clearTimeout(scrollTimerId);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [maxDelay, maxSpeed, minDelay, minSpeed, starHeight, starWidth]);
 

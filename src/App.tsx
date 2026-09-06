@@ -1,6 +1,5 @@
 import "./styles/App.css";
 import ShootingStarsBackground from "./components/ShootingStarsBackground";
-import { AnimatePresence, motion } from "framer-motion";
 import { lazy, Suspense, useEffect, useState } from "react";
 import LoadingScreen from "./loadingScreen";
 import { useTranslation } from "react-i18next";
@@ -11,32 +10,47 @@ import { useTheme } from "./theme/ThemeProvider";
 const loadSiteContent = () => import("./SiteContent");
 const SiteContent = lazy(loadSiteContent);
 
-const CONTENT_WARMUP_DELAY = 7600;
-const INTRO_END_DELAY = 8500;
+const INTRO_MIN_DURATION = 7000;
+const INTRO_EXIT_DURATION = 400;
 
 function App() {
   const { t, i18n } = useTranslation();
   const { theme } = useTheme();
   const [isIntroVisible, setIsIntroVisible] = useState(true);
+  const [isIntroExiting, setIsIntroExiting] = useState(false);
   const [isContentMounted, setIsContentMounted] = useState(false);
 
   useEffect(() => {
-    // Download and parse the main UI while the inexpensive intro is still shown.
-    void loadSiteContent();
+    let isActive = true;
+    let exitTimer = 0;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const minimumDuration = prefersReducedMotion ? 0 : INTRO_MIN_DURATION;
 
-    // Mount it behind the intro so its first layout does not block the reveal.
-    const warmupTimer = window.setTimeout(
-      () => setIsContentMounted(true),
-      CONTENT_WARMUP_DELAY
-    );
-    const introTimer = window.setTimeout(
-      () => setIsIntroVisible(false),
-      INTRO_END_DELAY
-    );
+    const minimumIntro = new Promise<void>((resolve) => {
+      window.setTimeout(resolve, minimumDuration);
+    });
+
+    // Download the main UI during the intro, but never reveal an empty page on
+    // a slow connection. Once both are ready, mount it behind the fading intro.
+    void Promise.all([loadSiteContent(), minimumIntro]).then(() => {
+      if (!isActive) return;
+
+      setIsContentMounted(true);
+      window.requestAnimationFrame(() => {
+        if (!isActive) return;
+        setIsIntroExiting(true);
+        exitTimer = window.setTimeout(
+          () => setIsIntroVisible(false),
+          prefersReducedMotion ? 0 : INTRO_EXIT_DURATION
+        );
+      });
+    });
 
     return () => {
-      window.clearTimeout(warmupTimer);
-      window.clearTimeout(introTimer);
+      isActive = false;
+      window.clearTimeout(exitTimer);
     };
   }, []);
 
@@ -74,18 +88,15 @@ function App() {
           </Suspense>
         </div>
       )}
-      <AnimatePresence>
-        {isIntroVisible && (
-          <motion.div
-            key="intro"
-            className="relative z-50"
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-          >
-            <LoadingScreen />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {isIntroVisible && (
+        <div
+          className={`relative z-50 intro-screen${
+            isIntroExiting ? " intro-screen--exiting" : ""
+          }`}
+        >
+          <LoadingScreen />
+        </div>
+      )}
     </>
   );
 }

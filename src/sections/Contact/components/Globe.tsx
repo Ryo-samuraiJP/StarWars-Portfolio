@@ -43,7 +43,7 @@ export function Globe({
   );
   // Keep track of phi for animation purposes
   const phiRef = useRef(0);
-  let width = 0; // width of the canvas
+  const widthRef = useRef(0);
   const canvasRef = useRef<HTMLCanvasElement>(null); // reference to the canvas element
 
   // Callback function to update the state of the globe on render
@@ -51,16 +51,16 @@ export function Globe({
     (state: Record<string, unknown>) => {
       phiRef.current += 0.005;
       state.phi = phiRef.current;
-      state.width = width * 2;
-      state.height = width * 2;
+      state.width = widthRef.current * 2;
+      state.height = widthRef.current * 2;
     },
-    [width]
+    []
   );
 
   // Callback function to resize the canvas when the window is resized
   const onResize = () => {
     if (canvasRef.current) {
-      width = canvasRef.current.offsetWidth;
+      widthRef.current = canvasRef.current.offsetWidth;
     }
   };
 
@@ -68,14 +68,62 @@ export function Globe({
   useEffect(() => {
     window.addEventListener("resize", onResize);
     onResize();
-    const globe = createGlobe(canvasRef.current!, {
+    const canvas = canvasRef.current!;
+    const globe = createGlobe(canvas, {
       ...themedConfig,
-      width: width * 2,
-      height: width * 2,
+      width: widthRef.current * 2,
+      height: widthRef.current * 2,
       onRender,
     });
-    setTimeout(() => (canvasRef.current!.style.opacity = "1"));
-    return () => globe.destroy();
+    const opacityTimer = window.setTimeout(() => {
+      canvas.style.opacity = "1";
+    });
+    let isInViewport = true;
+    let isPageVisible = !document.hidden;
+    let isScrolling = false;
+    let isRunning = true;
+    let scrollTimer = 0;
+
+    const syncAnimation = () => {
+      const shouldRun = isInViewport && isPageVisible && !isScrolling;
+      if (shouldRun === isRunning) return;
+      globe.toggle(shouldRun);
+      isRunning = shouldRun;
+    };
+    const onVisibilityChange = () => {
+      isPageVisible = !document.hidden;
+      syncAnimation();
+    };
+    const onScroll = () => {
+      isScrolling = true;
+      syncAnimation();
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        isScrolling = false;
+        syncAnimation();
+      }, 120);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInViewport = entry?.isIntersecting ?? false;
+        syncAnimation();
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(canvas);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.clearTimeout(opacityTimer);
+      window.clearTimeout(scrollTimer);
+      globe.destroy();
+    };
   }, [onRender, themedConfig]);
 
   return (
