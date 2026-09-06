@@ -6,16 +6,30 @@ import Footer from "./layouts/Footer";
 import NavBar from "./layouts/NavBar";
 import Home from "./sections/Home/Home";
 
-const ProjectSection = lazy(() => import("./sections/Project/ProjectSection"));
+const loadStandardSections = () => import("./sections/standardSections");
+
+const ServiceSection = lazy(() =>
+  loadStandardSections().then(({ ServiceSection }) => ({
+    default: ServiceSection,
+  }))
+);
+const ProjectSection = lazy(() =>
+  loadStandardSections().then(({ ProjectSection }) => ({
+    default: ProjectSection,
+  }))
+);
+const CredentialSection = lazy(() =>
+  loadStandardSections().then(({ CredentialSection }) => ({
+    default: CredentialSection,
+  }))
+);
+const QualificationSection = lazy(() =>
+  loadStandardSections().then(({ QualificationSection }) => ({
+    default: QualificationSection,
+  }))
+);
 const TechSkillSection = lazy(
   () => import("./sections/TechSkill/TechSkillSection")
-);
-const ServiceSection = lazy(() => import("./sections/Service/ServiceSection"));
-const CredentialSection = lazy(
-  () => import("./sections/Credential/CredentialSection")
-);
-const QualificationSection = lazy(
-  () => import("./sections/Qualification/QualificationSection")
 );
 const ContactSection = lazy(() => import("./sections/Contact/ContactSection"));
 
@@ -77,14 +91,14 @@ const SiteContent = () => (
         <DeferredSection id="technical-skill">
           <TechSkillSection />
         </DeferredSection>
+        <DeferredSection id="experience">
+          <CredentialSection category="experience" />
+        </DeferredSection>
         <DeferredSection id="project">
           <ProjectSection />
         </DeferredSection>
         <DeferredSection id="education">
           <CredentialSection category="education" />
-        </DeferredSection>
-        <DeferredSection id="experience">
-          <CredentialSection category="experience" />
         </DeferredSection>
         <DeferredSection id="qualifications">
           <QualificationSection />

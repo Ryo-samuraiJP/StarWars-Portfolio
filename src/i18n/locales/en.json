@@ -57,7 +57,7 @@
 	},
 	"section": {
 		"projects": {
-			"episode": "Episode III",
+			"episode": "Episode IV",
 			"title": "projects",
 			"subtitle": "This chapter is currently being prepared",
 			"preparing": "I will add an overview of my projects here soon."
@@ -73,12 +73,12 @@
 			"subtitle": "Core areas of my professional software experience"
 		},
 		"education": {
-			"episode": "Episode IV",
+			"episode": "Episode V",
 			"title": "education",
 			"subtitle": "Degrees and academic programmes in software systems and information technology"
 		},
 		"experience": {
-			"episode": "Episode V",
+			"episode": "Episode III",
 			"title": "work experience",
 			"subtitle": "Professional roles in software development and data warehousing"
 		},

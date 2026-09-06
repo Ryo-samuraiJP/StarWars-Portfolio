@@ -57,7 +57,7 @@
 	},
 	"section": {
 		"projects": {
-			"episode": "Epizoda III",
+			"episode": "Epizoda IV",
 			"title": "projekty",
 			"subtitle": "Tato kapitola se právě připravuje",
 			"preparing": "Přehled projektů zde brzy doplním."
@@ -73,12 +73,12 @@
 			"subtitle": "Hlavní oblasti mých profesních zkušeností se softwarem"
 		},
 		"education": {
-			"episode": "Epizoda IV",
+			"episode": "Epizoda V",
 			"title": "vzdělání",
 			"subtitle": "Studijní programy v oblasti softwarových systémů a informačních technologií"
 		},
 		"experience": {
-			"episode": "Epizoda V",
+			"episode": "Epizoda III",
 			"title": "pracovní zkušenosti",
 			"subtitle": "Pracovní pozice ve vývoji softwaru a datových skladech"
 		},

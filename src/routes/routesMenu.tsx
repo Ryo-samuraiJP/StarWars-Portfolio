@@ -30,6 +30,12 @@ export const routesMenu = [
     icon: <FaCode />,
   },
   {
+    id: "experience",
+    labelKey: "navigation.experience",
+    path: "/#experience",
+    icon: <IoBriefcase />,
+  },
+  {
     id: "project",
     labelKey: "navigation.projects",
     path: "/#project",
@@ -40,12 +46,6 @@ export const routesMenu = [
     labelKey: "navigation.education",
     path: "/#education",
     icon: <FaGraduationCap />,
-  },
-  {
-    id: "experience",
-    labelKey: "navigation.experience",
-    path: "/#experience",
-    icon: <IoBriefcase />,
   },
   {
     id: "qualifications",
